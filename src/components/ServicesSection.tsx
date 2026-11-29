@@ -1,6 +1,6 @@
 import React from 'react';
 import { useT, useLang } from '../i18n';
-import { SERVICE_PAGES, servicePath } from '../data/servicePages';
+import { SERVICE_PAGES, GUIDE_PAGES, servicePath } from '../data/servicePages';
 import { MessageCircle, ArrowUpLeft, Stethoscope } from 'lucide-react';
 import { SERVICES_LIST, buildWhatsAppUrl, ServiceItem } from '../data/clinicData';
 
@@ -139,6 +139,19 @@ export const ServicesSection: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
               >
                 <span>{p.h1.replace(' في جسر السويس', '')}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            ))}
+          </div>
+          <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] mt-4 mb-2.5">مقالات ونصايح:</h3>
+          <div className="flex flex-wrap gap-2">
+            {GUIDE_PAGES.map((p) => (
+              <a
+                key={p.slug}
+                href={servicePath(p.slug)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{p.h1}</span>
                 <ArrowUpLeft className="w-3.5 h-3.5" />
               </a>
             ))}

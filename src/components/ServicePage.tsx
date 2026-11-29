@@ -1,7 +1,7 @@
 import React from 'react';
 import { MessageCircle, Phone, MapPin, CalendarCheck, CheckCircle2, ArrowUpLeft, HelpCircle, Home } from 'lucide-react';
 import { CLINIC_INFO, SERVICES_LIST, OPENING_HOURS, buildWhatsAppUrl } from '../data/clinicData';
-import { SERVICE_PAGES, AREA_PAGES, EN_PAGES, ServicePageData, servicePath } from '../data/servicePages';
+import { SERVICE_PAGES, AREA_PAGES, GUIDE_PAGES, EN_PAGES, ServicePageData, servicePath } from '../data/servicePages';
 import { useT } from '../i18n';
 
 /**
@@ -21,6 +21,8 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
   // find all of them from any page they reach first.
   const others = isEn ? [] : SERVICE_PAGES.filter((p) => p.slug !== page.slug);
   const otherAreas = isEn ? [] : AREA_PAGES.filter((p) => p.slug !== page.slug);
+  const otherGuides = isEn ? [] : GUIDE_PAGES.filter((p) => p.slug !== page.slug);
+  const isGuide = page.section === 'guide';
   const homeHref = isEn ? '/en/' : '/';
 
   return (
@@ -156,7 +158,7 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
 
       <nav aria-label={isEn ? 'More from the clinic' : 'خدمات العيادة والمناطق'} className="mt-6">
         <h2 className="text-base sm:text-lg font-black text-[var(--ink)]">
-          {isEn ? 'More from the clinic' : isArea ? 'خدمات العيادة' : 'خدمات أخرى في العيادة'}
+          {isEn ? 'More from the clinic' : isArea || isGuide ? 'خدمات العيادة' : 'خدمات أخرى في العيادة'}
         </h2>
         <div className="mt-3 flex flex-wrap gap-2">
           {others.map((o) => (
@@ -184,6 +186,21 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
                 <span>{o.h1}</span>
               </a>
             ))}
+          {otherGuides.length > 0 && (
+            <h3 className="basis-full mt-2 text-sm font-extrabold text-[var(--ink)]">
+              {isGuide ? 'مقالات تانية' : 'مقالات ونصايح'}
+            </h3>
+          )}
+          {otherGuides.map((o) => (
+            <a
+              key={o.slug}
+              href={servicePath(o.slug)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+            >
+              <span>{o.h1}</span>
+              <ArrowUpLeft className="w-3.5 h-3.5" />
+            </a>
+          ))}
           {!isEn &&
             EN_PAGES.map((o) => (
               <a
