@@ -1,13 +1,13 @@
-import clinicImg1 from '../assets/images/clinic-1.jpg';
-import clinicImg2 from '../assets/images/clinic-2.jpg';
-import clinicImg3 from '../assets/images/clinic-3.jpg';
-import clinicImg4 from '../assets/images/clinic-4.jpg';
-import clinicImg5 from '../assets/images/clinic-5.jpg';
-import clinicImg6 from '../assets/images/clinic-6.jpg';
-import caseImg1 from '../assets/images/case-1.jpg';
-import caseImg2 from '../assets/images/case-2.jpg';
-import caseImg3 from '../assets/images/case-3.jpg';
-import caseImg4 from '../assets/images/case-4.jpg';
+import clinicImg1 from '../assets/images/clinic-1.webp';
+import clinicImg2 from '../assets/images/clinic-2.webp';
+import clinicImg3 from '../assets/images/clinic-3.webp';
+import clinicImg4 from '../assets/images/clinic-4.webp';
+import clinicImg5 from '../assets/images/clinic-5.webp';
+import clinicImg6 from '../assets/images/clinic-6.webp';
+import caseImg1 from '../assets/images/case-1.webp';
+import caseImg2 from '../assets/images/case-2.webp';
+import caseImg3 from '../assets/images/case-3.webp';
+import caseImg4 from '../assets/images/case-4.webp';
 
 export interface ServiceItem {
   id: string;

@@ -299,6 +299,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <img
                 src={CLINIC_ROOMS[0].image}
                 alt={t("استقبال عيادة الكحلوت للأسنان")}
+                width={1024}
+                height={768}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent" />

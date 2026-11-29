@@ -65,7 +65,48 @@ function buildPage(lang) {
   );
 
   if (lang === 'en') html = toEnglishHead(html);
-  return html;
+  return finishLd(html, lang);
+}
+
+
+// Structured data: the clinic (Dentist) and WebSite blocks in index.html are
+// written in Arabic. On English pages swap the visible names, address and
+// description to English, and minify every JSON-LD block on every page.
+const EN_CLINIC = {
+  name: 'El Kahlot Dental Clinic (KDC)',
+  alternateName: ['KDCLINIC', 'عيادة الكحلوت للأسنان'],
+  description:
+    'Dental clinic of Dr. Abdelrahman El Kahlot in Gesr El Suez, Cairo: oral surgery, dental implants and cosmetic dentistry. All major medical insurance, government syndicates and the petroleum sector accepted.',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '64 Abdel Aziz Hegazy St., El Togareen, Gesr El Suez, next to Haykestep Metro Station',
+    addressLocality: 'Gesr El Suez',
+    addressRegion: 'Cairo',
+    addressCountry: 'EG',
+  },
+  founder: {
+    '@type': 'Person',
+    name: 'Dr. Abdelrahman El Kahlot',
+    jobTitle: 'Specialist in oral surgery, dental implants and cosmetic dentistry',
+    memberOf: { '@type': 'Organization', name: 'Egyptian Society of Dental Implants' },
+  },
+};
+
+function finishLd(html, lang) {
+  return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, body) => {
+    const ld = JSON.parse(body);
+    if (lang === 'en' && ld['@type'] === 'Dentist') {
+      Object.assign(ld, EN_CLINIC);
+      if (Array.isArray(ld.areaServed)) {
+        ld.areaServed = ld.areaServed.map((a) => ({ ...a, name: a.name === 'مصر' ? 'Egypt' : a.name === 'القاهرة' ? 'Cairo' : translate('en', a.name) }));
+      }
+    }
+    if (lang === 'en' && ld['@type'] === 'WebSite') {
+      ld.name = 'El Kahlot Dental Clinic';
+      ld.alternateName = ['KDC El Kahlot Dental Clinic', 'KDCLINIC', 'عيادة الكحلوت للأسنان'];
+    }
+    return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+  });
 }
 
 const escAttr = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
@@ -120,7 +161,7 @@ function buildServicePage(p) {
     html = html.replace(/(<meta property="og:locale" content=")[^"]*"/, '$1en_US"');
     assertNoArabic(html, `/en/${p.slug}/`);
   }
-  return html;
+  return finishLd(html, lang);
 }
 
 // Swap the Arabic <head> (title, description, social cards, canonical) for
@@ -184,7 +225,7 @@ console.log(`prerender: wrote ${LANDING_PAGES.length} landing pages under dist/s
 // sitemap.xml, built from the same page list so a new page is never missing.
 // <lastmod> is the date the page content last changed: bump SITE_UPDATED when
 // you change content that shows on every page, or set `updated` on one page.
-const SITE_UPDATED = '2026-11-27';
+const SITE_UPDATED = '2026-11-29';
 const homeAlternates = [
   `    <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/" />`,
   `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/" />`,

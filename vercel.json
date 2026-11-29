@@ -88,8 +88,8 @@
       "destination": "/en/index.html"
     },
     {
-      "source": "/en/(.*)",
-      "destination": "/en/index.html"
+      "source": "/en/:slug",
+      "destination": "/en/:slug/index.html"
     },
     {
       "source": "/services/:slug",
@@ -98,10 +98,6 @@
     {
       "source": "/areas/:slug",
       "destination": "/areas/:slug/index.html"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

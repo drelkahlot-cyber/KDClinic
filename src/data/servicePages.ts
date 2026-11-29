@@ -1,5 +1,5 @@
-import caseImg2 from '../assets/images/case-2.jpg';
-import caseImg3 from '../assets/images/case-3.jpg';
+import caseImg2 from '../assets/images/case-2.webp';
+import caseImg3 from '../assets/images/case-3.webp';
 
 /**
  * One landing page per service at /services/<slug>/ (Arabic), so the clinic
