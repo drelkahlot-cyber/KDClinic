@@ -102,6 +102,10 @@
     {
       "source": "/areas/:slug",
       "destination": "/areas/:slug/index.html"
+    },
+    {
+      "source": "/insurance/:slug",
+      "destination": "/insurance/:slug/index.html"
     }
   ]
 }

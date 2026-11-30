@@ -22,7 +22,7 @@ export interface ServicePageCase {
 
 export interface ServicePageData {
   /** URL section: /services/<slug>/ (default), /areas/<slug>/, /guide/<slug>/ (articles) or /en/<slug>/ */
-  section?: 'services' | 'areas' | 'guide' | 'en';
+  section?: 'services' | 'areas' | 'guide' | 'en' | 'insurance';
   /** Page language; only the /en/ pages are English. */
   lang?: 'ar' | 'en';
   /** Date the page content last changed (sitemap <lastmod>); defaults to SITE_UPDATED in scripts/prerender.mjs. */
@@ -1205,7 +1205,106 @@ export const GUIDE_PAGES: ServicePageData[] = [
 ];
 
 /** Every landing page (services + areas + guide articles + English), e.g. for prerendering. */
-export const LANDING_PAGES: ServicePageData[] = [...SERVICE_PAGES, ...AREA_PAGES, ...GUIDE_PAGES, ...EN_PAGES];
+/**
+ * One page per insurer / syndicate the clinic works with, at /insurance/<slug>/,
+ * for searches like "دكتور اسنان مصر للتأمين". Names from the owner
+ * (2026-11-30). All of them are linked from the hub /services/dental-insurance/.
+ */
+type InsurerKind = 'insurance' | 'syndicate' | 'gov' | 'company';
+const INSURERS: { slug: string; name: string; kind: InsurerKind }[] = [
+  { slug: 'wadi-el-nil', name: 'وادي النيل', kind: 'insurance' },
+  { slug: 'misr-insurance', name: 'مصر للتأمين', kind: 'insurance' },
+  { slug: 'misr-health-care', name: 'مصر هيلث كير', kind: 'insurance' },
+  { slug: 'al-mashreq', name: 'المشرق', kind: 'insurance' },
+  { slug: 'hayah', name: 'حياة', kind: 'insurance' },
+  { slug: 'reliance', name: 'ريلاينس', kind: 'insurance' },
+  { slug: 'medsure', name: 'ميدشور', kind: 'insurance' },
+  { slug: 'egymed', name: 'إيجي ميد', kind: 'insurance' },
+  { slug: 'egycare', name: 'إيجي كير', kind: 'insurance' },
+  { slug: 'smart', name: 'سمارت', kind: 'insurance' },
+  { slug: 'magd', name: 'مجد', kind: 'insurance' },
+  { slug: 'omega', name: 'أوميجا', kind: 'insurance' },
+  { slug: 'limitless-care', name: 'ليميتلس كير', kind: 'insurance' },
+  { slug: 'ames', name: 'أميس', kind: 'insurance' },
+  { slug: 'vezeeta', name: 'فيزيتا', kind: 'insurance' },
+  { slug: 'suez-oil', name: 'السويس للزيت', kind: 'company' },
+  { slug: 'butagasco', name: 'بوتجاسكو', kind: 'company' },
+  { slug: 'ministry-of-finance-tax', name: 'وزارة المالية ومصلحة الضرائب', kind: 'gov' },
+  { slug: 'doctors-syndicate', name: 'نقابة الأطباء', kind: 'syndicate' },
+  { slug: 'teachers-syndicate', name: 'نقابة المعلمين', kind: 'syndicate' },
+  { slug: 'commerce-syndicate', name: 'نقابة التجاريين', kind: 'syndicate' },
+];
+
+const INSURER_KIND: Record<InsurerKind, { who: string; member: string; bring: string }> = {
+  insurance: {
+    who: 'شركة التأمين',
+    member: 'لو عندك تأمين طبي من',
+    bring: 'هات معاك كارت التأمين والبطاقة الشخصية.',
+  },
+  syndicate: {
+    who: 'النقابة',
+    member: 'لو إنت عضو في',
+    bring: 'هات معاك كارنيه النقابة ساري والبطاقة الشخصية، وأي خطاب أو استمارة النقابة بتطلبها.',
+  },
+  gov: {
+    who: 'الجهة',
+    member: 'لو إنت من العاملين في',
+    bring: 'هات معاك كارنيه العلاج أو خطاب التحويل من جهة عملك والبطاقة الشخصية.',
+  },
+  company: {
+    who: 'الشركة',
+    member: 'لو إنت من العاملين في',
+    bring: 'هات معاك كارنيه العلاج أو خطاب التحويل من الشركة والبطاقة الشخصية.',
+  },
+};
+
+export const INSURANCE_PAGES: ServicePageData[] = INSURERS.map(({ slug, name, kind }) => {
+  const k = INSURER_KIND[kind];
+  return {
+    section: 'insurance',
+    slug,
+    serviceId: 'consultation',
+    whatsappText: `مرحبا عيادة الكحلوت للأسنان، أنا متعاقد مع ${name} وعايز أحجز وأعرف تفاصيل التغطية.`,
+    h1: `دكتور أسنان متعاقد مع ${name}`,
+    metaTitle: `دكتور أسنان ${name} في جسر السويس | عيادة الكحلوت للأسنان`,
+    metaDescription: `عيادة الكحلوت للأسنان متعاقدة مع ${name}. في جسر السويس بجوار مترو الهايكستب. ابعت على واتساب ونأكدلك التغطية قبل الزيارة.`,
+    intro: [
+      `${k.member} ${name}، تقدر تعالج سنانك في عيادة الكحلوت للأسنان من خلال التعاقد. العيادة في ٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، بجوار محطة مترو الهايكستب.`,
+      'في العيادة د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان، ومعه أخصائيين في كل تخصصات الأسنان.',
+      `التغطية بتختلف حسب برنامجك مع ${k.who}، فابعت لنا على واتساب ونأكدلك قبل الزيارة.`,
+    ],
+    whenTitle: `خدمات العيادة لمرضى ${name}`,
+    when: [
+      'كشف وعلاج ألم الأسنان وحشو الأسنان.',
+      'علاج العصب.',
+      'خلع الأسنان وضرس العقل.',
+      'تنظيف الجير وعلاج اللثة.',
+      'التركيبات وزراعة الأسنان وتجميل الأسنان.',
+      `الخدمات اللي ${k.who} ما بتغطيهاش بنوضحها لك قبل ما نبدأ.`,
+    ],
+    stepsTitle: `إزاي تتعالج بـ ${name}`,
+    steps: [
+      `ابعت على واتساب 01006641810 إنك متعاقد مع ${name}، ونأكدلك التغطية ونحجزلك ميعاد.`,
+      k.bring,
+      'كشف وتشخيص وشرح خطة العلاج.',
+      'تنفيذ العلاج حسب تعاقدك وخطة الدكتور، ومتابعة لحد آخر خطوة.',
+    ],
+    faqs: [
+      {
+        q: `العيادة متعاقدة مع ${name}؟`,
+        a: `أيوه، عيادة الكحلوت للأسنان متعاقدة مع ${name}. التعاقدات ممكن تتغير، فابعت لنا على واتساب ونأكدلك قبل الزيارة.`,
+      },
+      { q: 'أجيب معايا إيه؟', a: k.bring },
+      {
+        q: 'العيادة فين؟',
+        a: '٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، بجوار محطة مترو الهايكستب على الخط التالت - القاهرة.',
+      },
+      BOOK_FAQ,
+    ],
+  };
+});
+
+export const LANDING_PAGES: ServicePageData[] = [...SERVICE_PAGES, ...AREA_PAGES, ...GUIDE_PAGES, ...INSURANCE_PAGES, ...EN_PAGES];
 
 /** Area name as written in SERVED_AREAS -> slug of its landing page. */
 export const AREA_PAGE_BY_NAME: Record<string, string> = {
@@ -1230,7 +1329,7 @@ export function servicePath(slug: string): string {
 }
 
 export function servicePageFromPath(pathname: string): string | undefined {
-  const m = pathname.match(/^\/(services|areas|guide|en)\/([a-z0-9-]+)\/?$/);
+  const m = pathname.match(/^\/(services|areas|guide|en|insurance)\/([a-z0-9-]+)\/?$/);
   if (!m) return undefined;
   const page = findServicePage(m[2]);
   return page && (page.section ?? 'services') === m[1] ? page.slug : undefined;

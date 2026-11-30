@@ -224,7 +224,7 @@ for (const p of LANDING_PAGES) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), buildServicePage(p));
 }
-console.log(`prerender: wrote ${LANDING_PAGES.length} landing pages under dist/services/, dist/areas/, dist/guide/ and dist/en/`);
+console.log(`prerender: wrote ${LANDING_PAGES.length} landing pages under dist/services/, dist/areas/, dist/guide/, dist/insurance/ and dist/en/`);
 
 // sitemap.xml, built from the same page list so a new page is never missing.
 // <lastmod> is the date the page content last changed: bump SITE_UPDATED when

@@ -1,7 +1,7 @@
 import React from 'react';
 import { MessageCircle, Phone, MapPin, CalendarCheck, CheckCircle2, ArrowUpLeft, HelpCircle, Home } from 'lucide-react';
 import { CLINIC_INFO, SERVICES_LIST, OPENING_HOURS, buildWhatsAppUrl } from '../data/clinicData';
-import { SERVICE_PAGES, AREA_PAGES, GUIDE_PAGES, EN_PAGES, ServicePageData, servicePath } from '../data/servicePages';
+import { SERVICE_PAGES, AREA_PAGES, GUIDE_PAGES, EN_PAGES, INSURANCE_PAGES, ServicePageData, servicePath } from '../data/servicePages';
 import { useT } from '../i18n';
 
 /**
@@ -114,6 +114,35 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
           </ol>
         </section>
       </div>
+
+      {(page.slug === 'dental-insurance' || page.section === 'insurance') && (
+        <nav aria-label="الجهات المتعاقدة" className="mt-6 rounded-3xl p-6 bg-[var(--surface)] border border-[var(--line)]">
+          <h2 className="text-lg sm:text-xl font-black text-[var(--ink)]">
+            {page.section === 'insurance' ? 'جهات تانية متعاقدة معاها العيادة' : 'صفحة كل جهة متعاقدة'}
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {page.section === 'insurance' && (
+              <a
+                href={servicePath('dental-insurance')}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>كل الجهات المتعاقدة</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            )}
+            {INSURANCE_PAGES.filter((o) => o.slug !== page.slug).map((o) => (
+              <a
+                key={o.slug}
+                href={servicePath(o.slug)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{o.h1.replace('دكتور أسنان متعاقد مع ', '')}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
 
       {page.relatedCase && (
         <figure className="mt-6 kdc-case-frame rounded-3xl p-4 sm:p-6 text-white">
