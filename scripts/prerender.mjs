@@ -229,7 +229,7 @@ console.log(`prerender: wrote ${LANDING_PAGES.length} landing pages under dist/s
 // sitemap.xml, built from the same page list so a new page is never missing.
 // <lastmod> is the date the page content last changed: bump SITE_UPDATED when
 // you change content that shows on every page, or set `updated` on one page.
-const SITE_UPDATED = '2026-11-29';
+const SITE_UPDATED = '2026-11-30';
 const homeAlternates = [
   `    <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/" />`,
   `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/" />`,
