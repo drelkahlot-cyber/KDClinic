@@ -878,10 +878,11 @@ export const EN_PAGES: ServicePageData[] = [
     h1: 'Dental Treatment in Cairo for International Patients',
     metaTitle: 'Dental Treatment in Cairo for International Patients | El Kahlot Dental Clinic',
     metaDescription:
-      'Visiting Cairo? Plan dental implants, a Hollywood smile, veneers, zirconia crowns or root canal treatment at El Kahlot Dental Clinic in Gesr El Suez, next to Haykestep Metro. Dr. Abdelrahman El Kahlot. Message us on WhatsApp before you travel.',
+      'Visiting Cairo? Plan dental implants, a Hollywood smile, veneers, zirconia crowns or root canal treatment at El Kahlot Dental Clinic in Gesr El Suez, close to Cairo International Airport and next to Haykestep Metro. Dr. Abdelrahman El Kahlot. Message us on WhatsApp before you travel.',
     intro: [
       'El Kahlot Dental Clinic (KDC) welcomes patients who live outside Egypt: Egyptians abroad coming home for a visit, and international visitors to Cairo who want to plan their dental treatment ahead of the trip.',
       'Treatment is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. The clinic is at 64 Abdel Aziz Hegazy St., El Togareen, Gesr El Suez, East Cairo, next to Haykestep Metro Station (Line 3).',
+      'The clinic is close to Cairo International Airport (CAI), so you can come straight from your flight or fit a visit in before you fly home.',
     ],
     whenTitle: 'Treatments international patients ask about',
     when: [
@@ -897,9 +898,13 @@ export const EN_PAGES: ServicePageData[] = [
       'Message us on WhatsApp before you travel. Tell us what you need and the dates you will be in Cairo, and send any recent X-rays or photos you have.',
       'We book your first visit for the start of your stay, so there is time for the examination, X-rays and the treatment plan.',
       'At the first visit the doctor examines you and explains the plan, the number of visits and how much of it fits into your trip.',
-      'Use the "Clinic location" button to open Google Maps and plan your route. By Metro, take Line 3 to Haykestep Station; the clinic is next to the station.',
+      'Use the "Clinic location" button to open Google Maps and plan your route. By Metro, take Line 3 to Haykestep Station; the clinic is next to the station. From Cairo International Airport it is a short taxi or ride-hailing trip.',
     ],
     faqs: [
+      {
+        q: 'Is the clinic near Cairo Airport?',
+        a: 'Yes. The clinic is in Gesr El Suez, East Cairo, close to Cairo International Airport (CAI). Many visitors come straight from the airport or on the day they fly home. Message us your flight dates on WhatsApp and we will book around them.',
+      },
       {
         q: 'Can I finish my treatment in one trip?',
         a: 'It depends on the treatment. Some treatments can be done in a few visits, while dental implants need healing time between steps. The doctor tells you what can fit into your stay after the examination.',
