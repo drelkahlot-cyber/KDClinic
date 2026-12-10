@@ -220,6 +220,7 @@ export const EN: Record<string, string> = {
   "تقييم على كلينيدو": "reviews on CliniDo",
   "آخر تحديث للأرقام:": "Figures last checked:",
   "نوفمبر 2026": "November 2026",
+  "ديسمبر 2026": "December 2026",
   "مراجعة على فيزيتا": "Vezeeta review (in Arabic)",
   "مراجعة على كلينيدو": "CliniDo review (in Arabic)",
   "تقييمات حقيقية من مرضانا": "Real patient reviews",

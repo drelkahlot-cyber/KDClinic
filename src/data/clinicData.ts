@@ -328,8 +328,8 @@ export interface PatientReview {
 // Overall ratings on each booking/review platform, as shown on their pages
 // on the date below. Update the numbers and date together.
 export const REVIEW_PLATFORMS = {
-  checkedOn: 'نوفمبر 2026',
-  google: { rating: '4.6', count: 11 },
+  checkedOn: 'ديسمبر 2026',
+  google: { rating: '4.7', count: 12 },
   vezeeta: { rating: '4.5', count: 12 },
   clinido: { rating: '5.0', count: 2 },
 } as const;
