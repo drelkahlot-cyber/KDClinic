@@ -32,12 +32,12 @@ export const EN_FULL_MOUTH: ServicePageData = {
   lang: 'en',
   updated: UPDATED,
   slug: 'full-mouth-dental-implants',
-  alternate: '/services/all-on-4-full-mouth-implants/',
+  alternate: '/services/full-mouth-implants/',
   serviceId: 'jaw-rehab',
   whatsappText:
-    'Hello El Kahlot Dental Clinic, I am interested in full mouth dental implants (All-on-4 / full arch). I can send my X-rays.',
-  h1: 'Full Mouth Dental Implants in Egypt (All-on-4 & Full Arch)',
-  metaTitle: 'Full Mouth Dental Implants in Egypt | All-on-4 & Full Arch | El Kahlot Dental Clinic, Cairo',
+    'Hello El Kahlot Dental Clinic, I am interested in full mouth dental implants (full arch). I can send my X-rays.',
+  h1: 'Full Mouth Dental Implants in Egypt (Full Arch)',
+  metaTitle: 'Full Mouth Dental Implants in Egypt | Full Arch on 4 or 6 Implants | El Kahlot Dental Clinic, Cairo',
   metaDescription:
     'Full mouth dental implants (All-on-4, All-on-6, full arch) in Cairo, Egypt, with Dr. Abdelrahman El Kahlot, specialist in oral surgery and implants. Swiss implant systems, fixed temporary teeth, then a final zirconia bridge. Send your X-rays on WhatsApp for a treatment plan.',
   intro: [
@@ -198,11 +198,11 @@ const westPage = (c: Country): ServicePageData => ({
   whatsappText: `Hello El Kahlot Dental Clinic, I live in ${c.name.replace(/^the /, 'the ')} and would like to plan dental treatment in Cairo. I can send my X-rays.`,
   h1: `Dental Implants & Veneers in Egypt for Patients from ${c.name.replace(/^the /, 'the ')}`,
   metaTitle: `Dental Implants in Egypt from ${c.name.replace(/^the /, 'the ')} | Full Mouth & Veneers | El Kahlot Dental Clinic`,
-  metaDescription: `Planning dental implants, full mouth implants (All-on-4) or veneers in Egypt from ${c.name}? Get a treatment plan from Dr. Abdelrahman El Kahlot in Cairo before you travel: send your X-rays on WhatsApp.`,
+  metaDescription: `Planning dental implants, full mouth implants (All-on-4 or All-on-6) or veneers in Egypt from ${c.name}? Get a treatment plan from Dr. Abdelrahman El Kahlot in Cairo before you travel: send your X-rays on WhatsApp.`,
   intro: [
     `${c.whyHome} That is why more ${c.people} look at dental treatment in Egypt.`,
     'El Kahlot Dental Clinic in Cairo is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We speak English and plan your treatment with you on WhatsApp before you book your trip.',
-    'We treat both patients who have lost their teeth (full mouth implants, All-on-4) and patients who have their own teeth and want a better smile (veneers, crowns, Hollywood smile).',
+    'We treat both patients who have lost their teeth (full mouth implants) and patients who have their own teeth and want a better smile (veneers, crowns, Hollywood smile).',
   ],
   whenTitle: `What ${c.people} come to us for`,
   when: [
@@ -255,7 +255,7 @@ export const EN_GUIDES: ServicePageData[] = [
     h1: 'Dental Implants Abroad: Egypt vs Turkey vs Hungary',
     metaTitle: 'Dental Implants Abroad: Egypt vs Turkey vs Hungary | What to Compare',
     metaDescription:
-      'Comparing dental implants and All-on-4 in Egypt, Turkey and Hungary? What really matters: the dentist, the implant brand, the treatment plan, the number of trips and aftercare. A practical guide from El Kahlot Dental Clinic, Cairo.',
+      'Comparing dental implants and full mouth implants in Egypt, Turkey and Hungary? What really matters: the dentist, the implant brand, the treatment plan, the number of trips and aftercare. A practical guide from El Kahlot Dental Clinic, Cairo.',
     intro: [
       'Turkey and Hungary are the best-known destinations for dental treatment abroad, and Egypt is a growing choice. Prices change all the time, so instead of comparing numbers, compare the things that decide whether your treatment succeeds.',
       'Whatever country you choose, the dentist, the materials and the plan matter more than the destination.',
@@ -288,12 +288,12 @@ export const EN_GUIDES: ServicePageData[] = [
     ],
   }),
   enGuide({
-    slug: 'all-on-4-two-trips-explained',
+    slug: 'full-mouth-implants-two-trips-explained',
     serviceId: 'jaw-rehab',
-    h1: 'All-on-4 Abroad: What Happens on Each Trip',
-    metaTitle: 'All-on-4 Abroad Explained: Trip 1, Healing and Trip 2 | El Kahlot Dental Clinic',
+    h1: 'Full Mouth Implants Abroad: What Happens on Each Trip',
+    metaTitle: 'Full Mouth Implants Abroad Explained: Trip 1, Healing and Trip 2 | El Kahlot Dental Clinic',
     metaDescription:
-      'A step-by-step guide to full mouth implants (All-on-4 / full arch) abroad: what happens on the first trip, the healing period at home and the final zirconia bridge on the second trip.',
+      'A step-by-step guide to full mouth implants (full arch on 4 or 6 implants) abroad: what happens on the first trip, the healing period at home and the final zirconia bridge on the second trip.',
     intro: [
       'Full mouth implant treatment abroad is usually done in two trips, a few months apart. Knowing what happens at each stage helps you plan time off work and travel.',
     ],
@@ -424,9 +424,9 @@ export const EN_INTERNATIONAL: ServicePageData = {
   whatsappText:
     'Hello El Kahlot Dental Clinic, I live outside Egypt and would like to plan dental treatment in Cairo. I can send my X-rays.',
   h1: 'Dental Treatment in Egypt for International Patients',
-  metaTitle: 'Dental Treatment in Egypt for International Patients | Implants, All-on-4 & Veneers | El Kahlot Dental Clinic',
+  metaTitle: 'Dental Treatment in Egypt for International Patients | Full Mouth Implants & Veneers | El Kahlot Dental Clinic',
   metaDescription:
-    'Dental implants, full mouth implants (All-on-4) and veneers in Cairo, Egypt, for patients from the UK, USA, Canada, Ireland, Germany, Europe and the Gulf. Specialist Dr. Abdelrahman El Kahlot. Send your X-rays on WhatsApp for a treatment plan before you travel.',
+    'Dental implants, full mouth implants and veneers in Cairo, Egypt, for patients from the UK, USA, Canada, Ireland, Germany, Europe and the Gulf. Specialist Dr. Abdelrahman El Kahlot. Send your X-rays on WhatsApp for a treatment plan before you travel.',
   intro: [
     'El Kahlot Dental Clinic (KDC) in Cairo treats patients who live outside Egypt: international patients from Europe and North America, patients from the Gulf, and Egyptians abroad coming home.',
     'Treatment is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We use Swiss implant systems and plan every case with you on WhatsApp before you travel.',
@@ -480,12 +480,12 @@ const AR_PLAN_FAQ: ServicePageFaq = {
 
 export const AR_FULL_MOUTH: ServicePageData = {
   updated: UPDATED,
-  slug: 'all-on-4-full-mouth-implants',
+  slug: 'full-mouth-implants',
   alternate: '/en/full-mouth-dental-implants/',
   serviceId: 'jaw-rehab',
   whatsappText: 'مرحباً عيادة د. عبدالرحمن الكحلوت، أريد استشارة بخصوص زراعة الفك كامل (الفكين) وأستطيع إرسال الأشعة',
-  h1: 'زراعة الفكين كاملين (All-on-4) في جسر السويس',
-  metaTitle: 'زراعة الفك كامل والفكين All-on-4 في مصر | عيادة الكحلوت للأسنان - د. عبدالرحمن الكحلوت',
+  h1: 'زراعة الفكين كاملين في جسر السويس',
+  metaTitle: 'زراعة الفك كامل والفكين في مصر | عيادة الكحلوت للأسنان - د. عبدالرحمن الكحلوت',
   metaDescription:
     'زراعة الفك كامل أو الفكين (All-on-4 و All-on-6) بزرعات سويسري، أسنان ثابتة مؤقتة ثم كوبري زيركون نهائي على بار تيتانيوم، مع د. عبدالرحمن الكحلوت أخصائي جراحة وزراعة الأسنان في القاهرة. ابعت الأشعة على الواتساب.',
   intro: [
@@ -602,7 +602,7 @@ const gulfPage = (c: GulfCountry): ServicePageData => ({
   ],
   whenTitle: `أكتر علاجات بيطلبها ${c.people}`,
   when: [
-    'زراعة الفك كامل أو الفكين (All-on-4) بأسنان ثابتة.',
+    'زراعة الفك كامل أو الفكين بأسنان ثابتة على ٤ أو ٦ زرعات.',
     'زراعة سن أو أكتر.',
     'فينير وعدسات وابتسامة هوليود لأسنانك الطبيعية.',
     'تغيير تركيبات أو كباري قديمة.',
@@ -647,7 +647,7 @@ export const AR_ABROAD_PAGES: ServicePageData[] = [
     ],
     whenTitle: 'العلاجات المتاحة',
     when: [
-      'زراعة الفك كامل أو الفكين (All-on-4) بأسنان ثابتة.',
+      'زراعة الفك كامل أو الفكين بأسنان ثابتة على ٤ أو ٦ زرعات.',
       'زراعة الأسنان.',
       'فينير وعدسات وابتسامة هوليود.',
       'علاج العصب واللثة والجراحة.',
@@ -707,7 +707,7 @@ export const AR_INTL_GUIDES: ServicePageData[] = [
     slug: 'full-mouth-implants-steps',
     serviceId: 'jaw-rehab',
     h1: 'زراعة الفكين كاملين: إيه اللي بيحصل في كل مرحلة؟',
-    metaTitle: 'خطوات زراعة الفكين كاملين All-on-4: المرحلة الأولى والتانية',
+    metaTitle: 'خطوات زراعة الفكين كاملين: المرحلة الأولى والتانية',
     metaDescription:
       'شرح خطوات زراعة الفك كامل أو الفكين: الأشعة قبل الحجز، الزرعات والأسنان المؤقتة الثابتة، فترة الالتئام، والكوبري الزيركون النهائي على بار تيتانيوم.',
     intro: ['زراعة الفكين غالبًا بتتعمل على مرحلتين بينهم كام شهر. معرفة الخطوات بتساعدك ترتب شغلك وإجازتك.'],
@@ -778,7 +778,7 @@ export const AR_GOVERNORATES: ServicePageData = {
   ],
   whenTitle: 'علاجات بنرتبها لمرضى المحافظات',
   when: [
-    'زراعة الأسنان وزراعة الفك كامل (All-on-4).',
+    'زراعة الأسنان وزراعة الفك كامل بأسنان ثابتة.',
     'الفينير والزيركون وابتسامة هوليود.',
     'حشو العصب وخلع ضرس العقل في نفس اليوم لو الحالة تسمح.',
     'العلاج بالتأمين الطبي والنقابات.',
