@@ -33,10 +33,10 @@ Medical tourism / dental directories (free listings first):
 - Vezeeta / Clinido profiles: put the website link in the profile.
 
 Copy for listings (English):
-> El Kahlot Dental Clinic (KDC) in Cairo, Egypt, is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We treat international patients for full mouth dental implants (full arch on 4 or 6 implants) with Swiss implant systems, single implants, veneers and Hollywood smile makeovers. Treatment is planned on WhatsApp before you travel: send your X-rays to +20 100 664 1810. https://www.kahlotdental.com/en/international-patients/
+> El Kahlot Dental Clinic (KDC) in Cairo, Egypt, is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We treat international patients for full mouth dental implants (full arch on 4 or 6 implants), single implants, veneers and Hollywood smile makeovers. Treatment is planned on WhatsApp before you travel: send your X-rays to +20 100 664 1810. https://www.kahlotdental.com/en/international-patients/
 
 Copy for listings (Arabic):
-> عيادة الكحلوت للأسنان في القاهرة مع د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان. زراعة الفك كامل والفكين بأسنان ثابتة على زرعات سويسري، زراعة الأسنان، والفينير وابتسامة هوليود. ابعت الأشعة على الواتساب ‎+20 100 664 1810 وخد خطة العلاج قبل ما تنزل. https://www.kahlotdental.com/abroad/dental-treatment-in-egypt-for-gulf-residents/
+> عيادة الكحلوت للأسنان في القاهرة مع د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان. زراعة الفك كامل والفكين بأسنان ثابتة على زرعات، زراعة الأسنان، والفينير وابتسامة هوليود. ابعت الأشعة على الواتساب ‎+20 100 664 1810 وخد خطة العلاج قبل ما تنزل. https://www.kahlotdental.com/abroad/dental-treatment-in-egypt-for-gulf-residents/
 
 Communities (share helpful answers, not ads): Egyptians in Saudi/Kuwait/UAE/Qatar Facebook groups,
 Reddit r/dentistry & r/medicaltourism (follow each group's rules), expat forums.

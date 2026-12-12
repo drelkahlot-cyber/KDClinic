@@ -39,10 +39,10 @@ export const EN_FULL_MOUTH: ServicePageData = {
   h1: 'Full Mouth Dental Implants in Egypt (Full Arch)',
   metaTitle: 'Full Mouth Dental Implants in Egypt | Full Arch on 4 or 6 Implants | El Kahlot Dental Clinic, Cairo',
   metaDescription:
-    'Full mouth dental implants (All-on-4, All-on-6, full arch) in Cairo, Egypt, with Dr. Abdelrahman El Kahlot, specialist in oral surgery and implants. Swiss implant systems, fixed temporary teeth, then a final zirconia bridge. Send your X-rays on WhatsApp for a treatment plan.',
+    'Full mouth dental implants (All-on-4, All-on-6, full arch) in Cairo, Egypt, with Dr. Abdelrahman El Kahlot, specialist in oral surgery and implants. Fixed temporary teeth, then a final zirconia bridge. Send your X-rays on WhatsApp for a treatment plan.',
   intro: [
     'Full mouth dental implants replace all the teeth of one or both jaws with a fixed bridge held by a small number of implants (All-on-4, All-on-6 or a full arch plan). It is the fixed alternative to removable dentures for people who have lost most of their teeth or whose remaining teeth cannot be saved.',
-    'At El Kahlot Dental Clinic in Cairo, full mouth cases are planned and placed by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We use Swiss implant systems.',
+    'At El Kahlot Dental Clinic in Cairo, full mouth cases are planned and placed by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We use well-known, trusted implant systems.',
     'Most full mouth cases are done in two trips: implants and fixed temporary teeth on the first trip, then the final zirconia bridge on a titanium bar after the implants have healed (usually 4 to 6 months later). The exact plan depends on your bone, your health and your X-rays.',
   ],
   whenTitle: 'Who is full mouth implant treatment for?',
@@ -72,7 +72,7 @@ export const EN_FULL_MOUTH: ServicePageData = {
     },
     {
       q: 'Which implants do you use?',
-      a: 'We use Swiss implant systems. You receive the implant details for your records.',
+      a: 'We use well-known, trusted implant systems; the doctor chooses the system that suits your case. You receive the implant details for your records.',
     },
     {
       q: 'Is the result guaranteed?',
@@ -435,7 +435,7 @@ export const EN_INTERNATIONAL: ServicePageData = {
     'Dental implants, full mouth implants and veneers in Cairo, Egypt, for patients from the UK, USA, Canada, Ireland, Germany, Europe and the Gulf. Specialist Dr. Abdelrahman El Kahlot. Send your X-rays on WhatsApp for a treatment plan before you travel.',
   intro: [
     'El Kahlot Dental Clinic (KDC) in Cairo treats patients who live outside Egypt: international patients from Europe and North America, patients from the Gulf, and Egyptians abroad coming home.',
-    'Treatment is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We use Swiss implant systems and plan every case with you on WhatsApp before you travel.',
+    'Treatment is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We plan every case with you on WhatsApp before you travel.',
     'Whether you have lost your teeth and need full mouth implants, or you have your own teeth and want veneers and a better smile, we will tell you honestly what your case needs.',
   ],
   whenTitle: 'Treatments for international patients',
@@ -493,10 +493,10 @@ export const AR_FULL_MOUTH: ServicePageData = {
   h1: 'زراعة الفكين كاملين في جسر السويس',
   metaTitle: 'زراعة الفك كامل والفكين في مصر | عيادة الكحلوت للأسنان - د. عبدالرحمن الكحلوت',
   metaDescription:
-    'زراعة الفك كامل أو الفكين (All-on-4 و All-on-6) بزرعات سويسري، أسنان ثابتة مؤقتة ثم كوبري زيركون نهائي على بار تيتانيوم، مع د. عبدالرحمن الكحلوت أخصائي جراحة وزراعة الأسنان في القاهرة. ابعت الأشعة على الواتساب.',
+    'زراعة الفك كامل أو الفكين (All-on-4 و All-on-6)، أسنان ثابتة مؤقتة ثم كوبري زيركون نهائي على بار تيتانيوم، مع د. عبدالرحمن الكحلوت أخصائي جراحة وزراعة الأسنان في القاهرة. ابعت الأشعة على الواتساب.',
   intro: [
     'زراعة الفك كامل (All-on-4 أو All-on-6) هي تعويض كل أسنان الفك بكوبري ثابت متركب على عدد قليل من الزرعات، بدل الطقم المتحرك. ينفع لفك واحد أو للفكين.',
-    'في عيادة الكحلوت للأسنان، حالات زراعة الفك كامل بيخطط لها وبيزرعها د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان، وبنستخدم أنظمة زرعات سويسري.',
+    'في عيادة الكحلوت للأسنان، حالات زراعة الفك كامل بيخطط لها وبيزرعها د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان، وبنستخدم أنظمة زرعات معروفة وموثوقة.',
     'أغلب الحالات بتخلص على مرحلتين: في الأولى الزرعات وأسنان ثابتة مؤقتة، وفي التانية بعد التئام الزرعات (غالبًا من ٤ لـ٦ شهور) الكوبري النهائي زيركون على بار تيتانيوم. الخطة الدقيقة بتتحدد بعد الكشف والأشعة.',
   ],
   whenTitle: 'زراعة الفك كامل تنفع لمين؟',
@@ -609,7 +609,7 @@ const gulfPage = (c: GulfCountry): ServicePageData => ({
   metaDescription: `مقيم في ${c.name} وعايز تعمل زراعة أسنان أو زراعة الفكين كاملين أو فينير في مصر؟ ابعت الأشعة على الواتساب لد. عبدالرحمن الكحلوت في القاهرة وخد خطة العلاج قبل ما تنزل.`,
   intro: [
     `عيادة الكحلوت للأسنان في القاهرة بتستقبل ${c.people}، مصريين وعرب، اللي عايزين يعملوا علاج أسنانهم في مصر في إجازتهم.`,
-    'العلاج مع د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان، وبنستخدم أنظمة زرعات سويسري.',
+    'العلاج مع د. عبدالرحمن الكحلوت، أخصائي جراحة وزراعة وتجميل الأسنان وعضو الجمعية المصرية لزراعة الأسنان، وبنستخدم أنظمة زرعات معروفة وموثوقة.',
     'بنرتب معاك الخطة على الواتساب قبل ما تنزل، عشان تستغل أيام الإجازة صح.',
   ],
   whenTitle: `أكتر علاجات بيطلبها ${c.people}`,
