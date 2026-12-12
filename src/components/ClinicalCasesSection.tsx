@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useT } from '../i18n';
+import { useT, useContact } from '../i18n';
 import { Maximize2, MessageCircle, Sparkles, CheckCircle2, Eye } from 'lucide-react';
 import { CLINICAL_CASES, CLINIC_INFO, buildWhatsAppUrl, ClinicalCaseItem } from '../data/clinicData';
 import { KdcLogo } from './KdcLogo';
@@ -10,6 +10,7 @@ interface ClinicalCasesSectionProps {
 
 export const ClinicalCasesSection: React.FC<ClinicalCasesSectionProps> = ({ onOpenLightbox }) => {
   const t = useT();
+  const contact = useContact();
   const [selectedFocus, setSelectedFocus] = useState<Record<string, 'both' | 'after' | 'before'>>({});
 
   const getFocusMode = (id: string) => selectedFocus[id] || 'both';
@@ -195,7 +196,7 @@ export const ClinicalCasesSection: React.FC<ClinicalCasesSectionProps> = ({ onOp
                 <div className="mt-5 pt-3.5 border-t border-[#D4AF37]/30 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <div className="text-[11px] text-gray-300 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="font-num font-bold text-[#F3D87D]" dir="ltr">
-                      {CLINIC_INFO.phonePrimary} | {CLINIC_INFO.phoneWhatsapp}
+                      {contact.phone} | {contact.phoneWa}
                     </span>
                     <span className="hidden sm:inline text-[#D4AF37]">•</span>
                     <span>{t("جسر السويس - التجاريين")}</span>

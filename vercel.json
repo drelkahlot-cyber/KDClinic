@@ -106,6 +106,10 @@
     {
       "source": "/insurance/:slug",
       "destination": "/insurance/:slug/index.html"
+    },
+    {
+      "source": "/abroad/:slug",
+      "destination": "/abroad/:slug/index.html"
     }
   ]
 }

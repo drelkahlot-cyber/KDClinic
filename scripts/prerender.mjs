@@ -156,9 +156,13 @@ function buildServicePage(p) {
   const articleLd = p.section === 'guide'
     ? `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.metaDescription, inLanguage: 'ar', mainEntityOfPage: url, image: `${SITE}/og-image.jpg`, datePublished: p.updated ?? '2026-11-29', dateModified: p.updated ?? '2026-11-29', author: { '@type': 'Organization', name: 'عيادة الكحلوت للأسنان', url: `${SITE}/` }, publisher: { '@id': `${SITE}/#clinic` } })}</script>`
     : '';
+  // hreflang pair when the page exists in both languages (src/data/intlPages.ts).
+  const alt = p.alternate
+    ? `\n  <link rel="alternate" hreflang="${lang}" href="${url}" />\n  <link rel="alternate" hreflang="${lang === 'en' ? 'ar' : 'en'}" href="${SITE}${p.alternate}" />`
+    : '';
   html = html.replace(
     '</head>',
-    `  <script type="application/ld+json">${JSON.stringify(faqLd)}</script>\n  <script type="application/ld+json">${JSON.stringify(crumbsLd)}</script>${articleLd}\n</head>`
+    `  <script type="application/ld+json">${JSON.stringify(faqLd)}</script>\n  <script type="application/ld+json">${JSON.stringify(crumbsLd)}</script>${articleLd}${alt}\n</head>`
   );
   if (lang === 'en') {
     html = html.replace('<html lang="ar" dir="rtl">', '<html lang="en" dir="ltr">');
@@ -229,7 +233,7 @@ console.log(`prerender: wrote ${LANDING_PAGES.length} landing pages under dist/s
 // sitemap.xml, built from the same page list so a new page is never missing.
 // <lastmod> is the date the page content last changed: bump SITE_UPDATED when
 // you change content that shows on every page, or set `updated` on one page.
-const SITE_UPDATED = '2026-11-30';
+const SITE_UPDATED = '2026-12-12';
 const homeAlternates = [
   `    <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/" />`,
   `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/" />`,
@@ -241,7 +245,7 @@ const sitemapEntries = [
   ...LANDING_PAGES.map((p) => ({
     loc: `${SITE}/${p.section ?? 'services'}/${p.slug}/`,
     lastmod: p.updated,
-    priority: p.section === 'areas' ? '0.7' : p.section === 'guide' ? '0.6' : '0.8',
+    priority: p.section === 'areas' || p.section === 'abroad' ? '0.7' : p.section === 'guide' ? '0.6' : '0.8',
   })),
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

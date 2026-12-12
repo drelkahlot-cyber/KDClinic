@@ -25,7 +25,7 @@ import { ImageLightboxModal, LightboxSlide } from './components/ImageLightboxMod
 import { QrShareModal } from './components/QrShareModal';
 import { FaqSection } from './components/FaqSection';
 import { ReviewsSection } from './components/ReviewsSection';
-import { LangProvider, useLang, useT, otherLangHref, type Lang } from './i18n';
+import { LangProvider, useLang, useT, useContact, otherLangHref, type Lang } from './i18n';
 import { ServicePage } from './components/ServicePage';
 import { findServicePage } from './data/servicePages';
 
@@ -48,6 +48,7 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
   const homeAnchor = service ? '/' : '';
   const lang = useLang();
   const t = useT();
+  const contact = useContact();
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -210,7 +211,7 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
 
             {/* Desktop WhatsApp CTA */}
             <a
-              href={CLINIC_INFO.whatsappDefaultUrl}
+              href={contact.waDefault}
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-2 px-4 h-11 rounded-xl bg-[#1E9E55] hover:bg-[#178044] text-white font-extrabold text-xs sm:text-sm shadow-sm transition"
@@ -314,7 +315,7 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
       >
         <div className="grid grid-cols-3 gap-2 max-w-lg mx-auto">
           <a
-            href={CLINIC_INFO.whatsappDefaultUrl}
+            href={contact.waDefault}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1E9E55] text-white font-extrabold text-xs sm:text-sm shadow-sm"
@@ -324,7 +325,7 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
           </a>
 
           <a
-            href={`tel:${CLINIC_INFO.phonePrimary}`}
+            href={`tel:${contact.tel}`}
             className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[var(--brand)] text-[var(--brand-ink)] font-extrabold text-xs sm:text-sm shadow-sm"
           >
             <Phone className="w-4 h-4 shrink-0" />

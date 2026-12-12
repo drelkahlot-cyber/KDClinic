@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useT } from '../i18n';
+import { useT, useContact } from '../i18n';
 import { X, Copy, Check, Share2, UserPlus, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO, downloadClinicVCard } from '../data/clinicData';
 import { KdcLogo } from './KdcLogo';
@@ -11,6 +11,7 @@ interface QrShareModalProps {
 
 export const QrShareModal: React.FC<QrShareModalProps> = ({ isOpen, onClose }) => {
   const t = useT();
+  const contact = useContact();
   const [copiedType, setCopiedType] = useState<'url' | 'phone' | 'address' | null>(null);
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export const QrShareModal: React.FC<QrShareModalProps> = ({ isOpen, onClose }) =
   const handleNativeShare = async () => {
     const shareData = {
       title: `${t(CLINIC_INFO.nameAr)} - ${t(CLINIC_INFO.doctorName)}`,
-      text: `${t(CLINIC_INFO.nameAr)} (${t(CLINIC_INFO.doctorName)}) - ${t(CLINIC_INFO.doctorTitle)}\n${t('العنوان:')} ${t(CLINIC_INFO.addressFull)}\n${t('للحجز والاستفسار:')} ${CLINIC_INFO.phonePrimary}`,
+      text: `${t(CLINIC_INFO.nameAr)} (${t(CLINIC_INFO.doctorName)}) - ${t(CLINIC_INFO.doctorTitle)}\n${t('العنوان:')} ${t(CLINIC_INFO.addressFull)}\n${t('للحجز والاستفسار:')} ${contact.phone}`,
       url: currentUrl,
     };
 
@@ -129,7 +130,7 @@ export const QrShareModal: React.FC<QrShareModalProps> = ({ isOpen, onClose }) =
             <div className="text-xs sm:text-sm">
               <span className="text-gray-400 block text-xs">{t("أرقام التواصل المباشر:")}</span>
               <span className="font-num font-bold text-white" dir="ltr">
-                {CLINIC_INFO.phonePrimary} / {CLINIC_INFO.phoneWhatsapp}
+                {contact.phone} / {contact.phoneWa}
               </span>
             </div>
             <button
@@ -181,7 +182,7 @@ export const QrShareModal: React.FC<QrShareModalProps> = ({ isOpen, onClose }) =
         {/* Direct Action Row */}
         <div className="grid grid-cols-3 gap-2.5 mt-5">
           <a
-            href={CLINIC_INFO.whatsappDefaultUrl}
+            href={contact.waDefault}
             target="_blank"
             rel="noopener noreferrer"
             className="flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl bg-[#1E9E55] hover:bg-[#178044] text-white text-xs font-bold transition"
@@ -190,7 +191,7 @@ export const QrShareModal: React.FC<QrShareModalProps> = ({ isOpen, onClose }) =
             <span>{t("واتساب")}</span>
           </a>
           <a
-            href={`tel:${CLINIC_INFO.phonePrimary}`}
+            href={`tel:${contact.tel}`}
             className="flex flex-col items-center justify-center gap-1 py-2.5 rounded-xl bg-[#0F5C6E] hover:bg-[#0B4654] text-white text-xs font-bold transition"
           >
             <Phone className="w-4 h-4" />

@@ -39,7 +39,7 @@ const TEXT = {
     wa: 'Continue on WhatsApp',
     waText: 'Hi, I was asking on the website chat and would like to continue here',
     note: 'Automatic replies for general information, not medical advice. Questions are saved to improve our service, so please don\'t share personal details.',
-    error: `Something went wrong. Please message us on WhatsApp ${CLINIC_INFO.phoneWhatsapp}.`,
+    error: `Something went wrong. Please message us on WhatsApp +20 100 664 1810.`,
     typing: 'Typing...',
   },
 } as const;

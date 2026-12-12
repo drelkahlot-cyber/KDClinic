@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, ChevronRight, ChevronLeft, ZoomIn, ZoomOut, MessageCircle } from 'lucide-react';
-import { CLINIC_INFO, buildWhatsAppUrl } from '../data/clinicData';
-import { useT } from '../i18n';
+import { buildWhatsAppUrl } from '../data/clinicData';
+import { useT, useContact } from '../i18n';
 
 export interface LightboxSlide {
   id: string;
@@ -26,6 +26,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   onNavigate,
 }) => {
   const t = useT();
+  const contact = useContact();
   const [isZoomed, setIsZoomed] = useState(false);
 
   useEffect(() => {
@@ -56,7 +57,7 @@ export const ImageLightboxModal: React.FC<ImageLightboxModalProps> = ({
   const currentSlide = slides[activeIndex];
   const waHref = currentSlide.whatsappInquiry
     ? buildWhatsAppUrl(currentSlide.whatsappInquiry)
-    : CLINIC_INFO.whatsappDefaultUrl;
+    : contact.waDefault;
 
   return (
     <div

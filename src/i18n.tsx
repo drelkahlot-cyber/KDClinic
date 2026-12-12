@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext } from 'react';
 import { EN } from './i18n-en';
+import { CLINIC_INFO, buildWhatsAppUrl } from './data/clinicData';
 
 /**
  * Two-language support. The Arabic text in the components is the source; the
@@ -25,6 +26,28 @@ export function translate(lang: Lang, text: string): string {
 export function useT(): (text: string) => string {
   const lang = useLang();
   return useCallback((text: string) => translate(lang, text), [lang]);
+}
+
+/**
+ * Phone numbers and the default WhatsApp link in the page language. English
+ * pages are read from abroad, so they show the +20 country code and open
+ * WhatsApp with an English message.
+ */
+export function contactFor(lang: Lang) {
+  const en = lang === 'en';
+  return {
+    phone: en ? '+20 101 961 6260' : CLINIC_INFO.phonePrimary,
+    phoneWa: en ? '+20 100 664 1810' : CLINIC_INFO.phoneWhatsapp,
+    tel: CLINIC_INFO.phonePrimaryIntl,
+    telWa: `+${CLINIC_INFO.phoneWhatsappIntl}`,
+    waDefault: en
+      ? buildWhatsAppUrl('Hello El Kahlot Dental Clinic, I would like to book a consultation.')
+      : CLINIC_INFO.whatsappDefaultUrl,
+  };
+}
+
+export function useContact() {
+  return contactFor(useLang());
 }
 
 /** Path of the page in the other language, used by the language switch. */

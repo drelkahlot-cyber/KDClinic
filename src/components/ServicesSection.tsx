@@ -1,6 +1,6 @@
 import React from 'react';
 import { useT, useLang } from '../i18n';
-import { SERVICE_PAGES, GUIDE_PAGES, servicePath } from '../data/servicePages';
+import { SERVICE_PAGES, GUIDE_PAGES, EN_PAGES, ABROAD_PAGES, servicePath } from '../data/servicePages';
 import { MessageCircle, ArrowUpLeft, Stethoscope } from 'lucide-react';
 import { SERVICES_LIST, buildWhatsAppUrl, ServiceItem } from '../data/clinicData';
 
@@ -127,6 +127,51 @@ export const ServicesSection: React.FC = () => {
         })}
       </div>
 
+      {/* Two highlighted offers: full mouth implants (no teeth) and veneers (own teeth). No prices. */}
+      <div className="mt-5 sm:mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {(lang === 'en'
+          ? [
+              { href: '/en/full-mouth-dental-implants/', title: 'Full mouth dental implants (All-on-4)', text: 'Lost most of your teeth? Fixed teeth on implants for one or both jaws, with Swiss implant systems. Fixed temporary teeth on the first trip, final zirconia bridge on the second.' },
+              { href: '/en/veneers-hollywood-smile/', title: 'Veneers & Hollywood smile', text: 'Have your own teeth? Veneers, E.max and zirconia crowns designed for your face, often completed in one trip.' },
+            ]
+          : [
+              { href: '/services/all-on-4-full-mouth-implants/', title: 'زراعة الفكين كاملين (All-on-4)', text: 'فاقد أغلب أسنانك؟ أسنان ثابتة على زرعات سويسري لفك واحد أو الفكين، مع أسنان ثابتة مؤقتة لحد الكوبري الزيركون النهائي.' },
+              { href: '/services/veneers/', title: 'فينير وابتسامة هوليود', text: 'أسنانك موجودة وعايز شكلها أحلى؟ فينير إيماكس وزيركون متصمم على وشك بشكل طبيعي.' },
+            ]
+        ).map((o) => (
+          <a
+            key={o.href}
+            href={o.href}
+            className="group block rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-[#0F5C6E] to-[#0B4452] text-white border border-[#C9A227]/50 shadow-sm"
+          >
+            <span className="block text-base sm:text-lg font-black text-[#F3D87D]">{o.title}</span>
+            <span className="mt-1.5 block text-xs sm:text-sm leading-relaxed text-white/90">{o.text}</span>
+            <span className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold">
+              {lang === 'en' ? 'Learn more' : 'اعرف أكتر'}
+              <ArrowUpLeft className="w-3.5 h-3.5" />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {lang === 'en' && (
+        <nav aria-label="International patients" className="mt-5 sm:mt-6">
+          <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] mb-2.5">For international patients:</h3>
+          <div className="flex flex-wrap gap-2">
+            {EN_PAGES.map((p) => (
+              <a
+                key={p.slug}
+                href={servicePath(p.slug)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{p.h1}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            ))}
+          </div>
+        </nav>
+      )}
+
       {/* Links to each service's own page (Arabic site only) */}
       {lang === 'ar' && (
         <nav aria-label="صفحات الخدمات" className="mt-5 sm:mt-6">
@@ -146,6 +191,19 @@ export const ServicesSection: React.FC = () => {
           <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] mt-4 mb-2.5">مقالات ونصايح:</h3>
           <div className="flex flex-wrap gap-2">
             {GUIDE_PAGES.map((p) => (
+              <a
+                key={p.slug}
+                href={servicePath(p.slug)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{p.h1}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            ))}
+          </div>
+          <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] mt-4 mb-2.5">للمقيمين في الخليج وخارج مصر:</h3>
+          <div className="flex flex-wrap gap-2">
+            {ABROAD_PAGES.map((p) => (
               <a
                 key={p.slug}
                 href={servicePath(p.slug)}

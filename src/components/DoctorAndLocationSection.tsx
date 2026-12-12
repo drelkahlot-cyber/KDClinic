@@ -1,6 +1,6 @@
 import { AREA_PAGE_BY_NAME, servicePath } from '../data/servicePages';
 import React, { useState } from 'react';
-import { useT } from '../i18n';
+import { useT, useContact } from '../i18n';
 import {
   Award,
   MapPin,
@@ -19,6 +19,7 @@ import { KdcLogo } from './KdcLogo';
 
 export const DoctorAndLocationSection: React.FC = () => {
   const t = useT();
+  const contact = useContact();
   const [copiedAddress, setCopiedAddress] = useState(false);
 
   const handleCopyAddress = async () => {
@@ -108,7 +109,7 @@ export const DoctorAndLocationSection: React.FC = () => {
 
           <div className="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center justify-between gap-2.5 sm:gap-3">
             <a
-              href={CLINIC_INFO.whatsappDefaultUrl}
+              href={contact.waDefault}
               target="_blank"
               rel="noopener noreferrer"
               className="sm:flex-1 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-[#1E9E55] hover:bg-[#178044] text-white font-extrabold text-xs sm:text-base shadow-lg transition"
@@ -118,12 +119,12 @@ export const DoctorAndLocationSection: React.FC = () => {
             </a>
 
             <a
-              href={`tel:${CLINIC_INFO.phonePrimary}`}
+              href={`tel:${contact.tel}`}
               className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 py-3 sm:px-5 sm:py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-extrabold text-xs sm:text-base transition"
             >
               <Phone className="w-4 h-4 text-[#F3D87D] shrink-0" />
               <span className="font-num" dir="ltr">
-                {CLINIC_INFO.phonePrimary}
+                {contact.phone}
               </span>
             </a>
           </div>
@@ -234,13 +235,13 @@ export const DoctorAndLocationSection: React.FC = () => {
             {/* Phone Numbers Box */}
             <div className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
               <a
-                href={`tel:${CLINIC_INFO.phonePrimary}`}
+                href={`tel:${contact.tel}`}
                 className="flex items-center justify-between gap-1.5 p-2.5 sm:p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--brand)] transition group"
               >
                 <div className="min-w-0">
                   <span className="text-[10.5px] sm:text-xs text-[var(--muted)] block font-semibold">{t("اتصال مباشر ١")}</span>
                   <span className="text-[11.5px] sm:text-base font-num font-black text-[var(--ink)] group-hover:text-[var(--brand)] whitespace-nowrap" dir="ltr">
-                    {CLINIC_INFO.phonePrimary}
+                    {contact.phone}
                   </span>
                 </div>
                 <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-xl bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center text-[var(--brand)] shrink-0">
@@ -249,13 +250,13 @@ export const DoctorAndLocationSection: React.FC = () => {
               </a>
 
               <a
-                href={`tel:${CLINIC_INFO.phoneWhatsapp}`}
+                href={`tel:${contact.telWa}`}
                 className="flex items-center justify-between gap-1.5 p-2.5 sm:p-4 rounded-2xl bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--brand)] transition group"
               >
                 <div className="min-w-0">
                   <span className="text-[10.5px] sm:text-xs text-[var(--muted)] block font-semibold">{t("اتصال / واتساب ٢")}</span>
                   <span className="text-[11.5px] sm:text-base font-num font-black text-[var(--ink)] group-hover:text-[var(--brand)] whitespace-nowrap" dir="ltr">
-                    {CLINIC_INFO.phoneWhatsapp}
+                    {contact.phoneWa}
                   </span>
                 </div>
                 <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-[var(--surface)] border border-[var(--line)] flex items-center justify-center text-[#1E9E55] shrink-0">

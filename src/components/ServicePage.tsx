@@ -1,8 +1,8 @@
 import React from 'react';
 import { MessageCircle, Phone, MapPin, CalendarCheck, CheckCircle2, ArrowUpLeft, HelpCircle, Home } from 'lucide-react';
 import { CLINIC_INFO, SERVICES_LIST, OPENING_HOURS, buildWhatsAppUrl } from '../data/clinicData';
-import { SERVICE_PAGES, AREA_PAGES, GUIDE_PAGES, EN_PAGES, INSURANCE_PAGES, ServicePageData, servicePath } from '../data/servicePages';
-import { useT } from '../i18n';
+import { SERVICE_PAGES, AREA_PAGES, GUIDE_PAGES, EN_PAGES, ABROAD_PAGES, INSURANCE_PAGES, ServicePageData, servicePath } from '../data/servicePages';
+import { useT, useContact } from '../i18n';
 
 /**
  * Landing page for one service or area, e.g. /services/dental-implants/
@@ -13,13 +13,14 @@ import { useT } from '../i18n';
 export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
   const service = SERVICES_LIST.find((s) => s.id === page.serviceId);
   const t = useT();
+  const contact = useContact();
   const isEn = page.lang === 'en';
   const whatsappText = page.whatsappText ?? service?.whatsappText;
-  const whatsappHref = whatsappText ? buildWhatsAppUrl(whatsappText) : CLINIC_INFO.whatsappDefaultUrl;
+  const whatsappHref = whatsappText ? buildWhatsAppUrl(whatsappText) : contact.waDefault;
   const isArea = page.section === 'areas';
   // Every Arabic page links to every other landing page, so search engines
   // find all of them from any page they reach first.
-  const others = isEn ? [] : SERVICE_PAGES.filter((p) => p.slug !== page.slug);
+  const others = isEn ? EN_PAGES.filter((p) => p.slug !== page.slug) : SERVICE_PAGES.filter((p) => p.slug !== page.slug);
   const otherAreas = isEn ? [] : AREA_PAGES.filter((p) => p.slug !== page.slug);
   const otherGuides = isEn ? [] : GUIDE_PAGES.filter((p) => p.slug !== page.slug);
   const isGuide = page.section === 'guide';
@@ -40,6 +41,16 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
       <header className="rounded-3xl p-6 sm:p-8 bg-[var(--surface)] border border-[var(--line)] shadow-[var(--card-shadow)] relative overflow-hidden">
         <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-[#0F5C6E] via-[#C9A227] to-[#1E9E55]" />
         <h1 className="text-2xl sm:text-4xl font-black text-[var(--ink)] leading-snug">{page.h1}</h1>
+        {page.alternate && (
+          <a
+            href={page.alternate}
+            hrefLang={isEn ? 'ar' : 'en'}
+            lang={isEn ? 'ar' : 'en'}
+            className="mt-2 inline-block text-xs sm:text-sm font-bold text-[var(--brand)] underline"
+          >
+            {isEn ? 'عرض الصفحة بالعربية' : 'English version'}
+          </a>
+        )}
         <p className="mt-2 text-sm sm:text-base font-bold text-[var(--brand)]">
           {t(CLINIC_INFO.doctorName)} — {t(CLINIC_INFO.doctorTitle)}
         </p>
@@ -60,11 +71,11 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
             <span>{t('احجز على واتساب')}</span>
           </a>
           <a
-            href={`tel:${CLINIC_INFO.phonePrimary}`}
+            href={`tel:${contact.tel}`}
             className="flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--brand)] text-[var(--brand-ink)] font-extrabold text-sm shadow-sm"
           >
             <Phone className="w-4 h-4" />
-            <span className="font-num" dir="ltr">{CLINIC_INFO.phonePrimary}</span>
+            <span className="font-num" dir="ltr">{contact.phone}</span>
           </a>
           <a
             href={CLINIC_INFO.vezeetaUrl}
@@ -230,8 +241,22 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
               <ArrowUpLeft className="w-3.5 h-3.5" />
             </a>
           ))}
+          {!isEn && ABROAD_PAGES.length > 0 && (
+            <h3 className="basis-full mt-2 text-sm font-extrabold text-[var(--ink)]">للمقيمين في الخليج وخارج مصر</h3>
+          )}
           {!isEn &&
-            EN_PAGES.map((o) => (
+            ABROAD_PAGES.filter((o) => o.slug !== page.slug).map((o) => (
+              <a
+                key={o.slug}
+                href={servicePath(o.slug)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{o.h1}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            ))}
+          {!isEn &&
+            EN_PAGES.slice(0, 1).map((o) => (
               <a
                 key={o.slug}
                 href={servicePath(o.slug)}

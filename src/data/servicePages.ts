@@ -1,5 +1,9 @@
 import caseImg2 from '../assets/images/case-2.webp';
 import caseImg3 from '../assets/images/case-3.webp';
+import {
+  EN_INTERNATIONAL, EN_FULL_MOUTH, EN_VENEERS, EN_COUNTRY_PAGES, EN_GUIDES,
+  AR_FULL_MOUTH, AR_VENEERS, AR_ABROAD_PAGES, AR_INTL_GUIDES, AR_GOVERNORATES,
+} from './intlPages';
 
 /**
  * One landing page per service at /services/<slug>/ (Arabic), so the clinic
@@ -22,7 +26,9 @@ export interface ServicePageCase {
 
 export interface ServicePageData {
   /** URL section: /services/<slug>/ (default), /areas/<slug>/, /guide/<slug>/ (articles) or /en/<slug>/ */
-  section?: 'services' | 'areas' | 'guide' | 'en' | 'insurance';
+  section?: 'services' | 'areas' | 'guide' | 'en' | 'insurance' | 'abroad';
+  /** Path of the same page in the other language (hreflang alternate). */
+  alternate?: string;
   /** Page language; only the /en/ pages are English. */
   lang?: 'ar' | 'en';
   /** Date the page content last changed (sitemap <lastmod>); defaults to SITE_UPDATED in scripts/prerender.mjs. */
@@ -887,63 +893,10 @@ for (const { area, name, short } of IMPLANT_AREAS) {
  * Arabic pages: no prices, promises or fixed number of visits; the plan is
  * set by the doctor after the examination.
  */
-export const EN_PAGES: ServicePageData[] = [
-  {
-    section: 'en',
-    lang: 'en',
-    slug: 'international-patients',
-    serviceId: 'consultation',
-    whatsappText:
-      'Hello El Kahlot Dental Clinic, I live outside Egypt and would like to plan dental treatment during my visit to Cairo.',
-    h1: 'Dental Treatment in Cairo for International Patients',
-    metaTitle: 'Dental Treatment in Cairo for International Patients | El Kahlot Dental Clinic',
-    metaDescription:
-      'Visiting Cairo? Plan dental implants, a Hollywood smile, veneers, zirconia crowns or root canal treatment at El Kahlot Dental Clinic in Gesr El Suez, close to Cairo International Airport and next to Haykestep Metro. Dr. Abdelrahman El Kahlot. Message us on WhatsApp before you travel.',
-    intro: [
-      'El Kahlot Dental Clinic (KDC) welcomes patients who live outside Egypt: Egyptians abroad coming home for a visit, and international visitors to Cairo who want to plan their dental treatment ahead of the trip.',
-      'Treatment is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. The clinic is at 64 Abdel Aziz Hegazy St., El Togareen, Gesr El Suez, East Cairo, next to Haykestep Metro Station (Line 3).',
-      'The clinic is close to Cairo International Airport (CAI), so you can come straight from your flight or fit a visit in before you fly home.',
-    ],
-    whenTitle: 'Treatments international patients ask about',
-    when: [
-      'Dental implants to replace one or more missing teeth.',
-      'Cosmetic dentistry: Hollywood smile, veneers and zirconia crowns.',
-      'Root canal treatment and fillings.',
-      'Wisdom tooth extraction and oral surgery.',
-      "Orthodontics, children's dentistry, scaling and gum treatment.",
-      'The right plan for you is decided by the doctor after the examination and X-rays.',
-    ],
-    stepsTitle: 'How to plan your treatment from abroad',
-    steps: [
-      'Message us on WhatsApp before you travel. Tell us what you need and the dates you will be in Cairo, and send any recent X-rays or photos you have.',
-      'We book your first visit for the start of your stay, so there is time for the examination, X-rays and the treatment plan.',
-      'At the first visit the doctor examines you and explains the plan, the number of visits and how much of it fits into your trip.',
-      'Use the "Clinic location" button to open Google Maps and plan your route. By Metro, take Line 3 to Haykestep Station; the clinic is next to the station. From Cairo International Airport it is a short taxi or ride-hailing trip.',
-    ],
-    faqs: [
-      {
-        q: 'Is the clinic near Cairo Airport?',
-        a: 'Yes. The clinic is in Gesr El Suez, East Cairo, close to Cairo International Airport (CAI). Many visitors come straight from the airport or on the day they fly home. Message us your flight dates on WhatsApp and we will book around them.',
-      },
-      {
-        q: 'Can I finish my treatment in one trip?',
-        a: 'It depends on the treatment. Some treatments can be done in a few visits, while dental implants need healing time between steps. The doctor tells you what can fit into your stay after the examination.',
-      },
-      {
-        q: 'Can I send my X-rays before I travel?',
-        a: 'Yes. Send any recent X-rays or photos on WhatsApp to 01006641810 (+20 100 664 1810). The final treatment plan is always confirmed after the examination at the clinic.',
-      },
-      {
-        q: 'Where is the clinic and when is it open?',
-        a: 'The clinic is at 64 Abdel Aziz Hegazy St., El Togareen, Gesr El Suez, Cairo, next to Haykestep Metro Station. It is open Saturday to Thursday, 2:00 PM to 10:00 PM, and closed on Friday.',
-      },
-      {
-        q: 'How do I book?',
-        a: "Send a WhatsApp message to +20 100 664 1810, call the clinic on +20 101 961 6260, or book through the doctor's page on Vezeeta.",
-      },
-    ],
-  },
-];
+export const EN_PAGES: ServicePageData[] = [EN_INTERNATIONAL, EN_FULL_MOUTH, EN_VENEERS, ...EN_COUNTRY_PAGES, ...EN_GUIDES];
+
+/** Arabic pages for patients in the Gulf and Egyptians abroad, at /abroad/<slug>/. */
+export const ABROAD_PAGES: ServicePageData[] = AR_ABROAD_PAGES;
 
 
 const GUIDE_BOOK_FAQ: ServicePageFaq = {
@@ -1347,7 +1300,12 @@ export const INSURANCE_PAGES: ServicePageData[] = INSURERS.map(({ slug, name, ki
   };
 });
 
-export const LANDING_PAGES: ServicePageData[] = [...SERVICE_PAGES, ...AREA_PAGES, ...GUIDE_PAGES, ...INSURANCE_PAGES, ...EN_PAGES];
+SERVICE_PAGES.splice(1, 0, AR_FULL_MOUTH);
+SERVICE_PAGES.splice(3, 0, AR_VENEERS);
+GUIDE_PAGES.push(...AR_INTL_GUIDES);
+AREA_PAGES.push(AR_GOVERNORATES);
+
+export const LANDING_PAGES: ServicePageData[] = [...SERVICE_PAGES, ...AREA_PAGES, ...GUIDE_PAGES, ...INSURANCE_PAGES, ...EN_PAGES, ...ABROAD_PAGES];
 
 /** Area name as written in SERVED_AREAS -> slug of its landing page. */
 export const AREA_PAGE_BY_NAME: Record<string, string> = {
@@ -1372,7 +1330,7 @@ export function servicePath(slug: string): string {
 }
 
 export function servicePageFromPath(pathname: string): string | undefined {
-  const m = pathname.match(/^\/(services|areas|guide|en|insurance)\/([a-z0-9-]+)\/?$/);
+  const m = pathname.match(/^\/(services|areas|guide|en|insurance|abroad)\/([a-z0-9-]+)\/?$/);
   if (!m) return undefined;
   const page = findServicePage(m[2]);
   return page && (page.section ?? 'services') === m[1] ? page.slug : undefined;

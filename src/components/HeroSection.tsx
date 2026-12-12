@@ -1,5 +1,5 @@
 import React from 'react';
-import { useT } from '../i18n';
+import { useT, useContact } from '../i18n';
 import {
   Phone,
   MapPin,
@@ -25,6 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onOpenClinicLightbox,
 }) => {
   const t = useT();
+  const contact = useContact();
   return (
     <section className="pt-4 sm:pt-8 pb-6 sm:pb-10">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start duo-safe-grid">
@@ -91,7 +92,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="grid grid-cols-2 max-[340px]:grid-cols-1 gap-2.5 sm:gap-3">
                 {/* WhatsApp */}
                 <a
-                  href={CLINIC_INFO.whatsappDefaultUrl}
+                  href={contact.waDefault}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-[#1E9E55] hover:bg-[#178044] text-white shadow-lg shadow-[#1E9E55]/20 transition-all duration-200 hover:-translate-y-0.5 min-h-[64px] sm:min-h-[74px] focus:outline-none focus:ring-3 focus:ring-[#1E9E55]/50"
@@ -114,7 +115,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                 {/* Direct Call */}
                 <a
-                  href={`tel:${CLINIC_INFO.phonePrimary}`}
+                  href={`tel:${contact.tel}`}
                   className="group flex items-center justify-between gap-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-[var(--brand)] hover:opacity-95 text-[var(--brand-ink)] shadow-lg shadow-[#0F5C6E]/20 transition-all duration-200 hover:-translate-y-0.5 min-h-[64px] sm:min-h-[74px] focus:outline-none focus:ring-3 focus:ring-[var(--brand)]/50"
                 >
                   <div className="min-w-0">
@@ -123,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                       className="text-[11px] sm:text-sm font-num font-extrabold opacity-95 mt-0.5 block"
                       dir="ltr"
                     >
-                      {CLINIC_INFO.phonePrimary}
+                      {contact.phone}
                     </span>
                   </div>
                   <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-black/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
