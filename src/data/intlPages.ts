@@ -96,17 +96,19 @@ export const EN_VENEERS: ServicePageData = {
   serviceId: 'hollywood-smile',
   whatsappText:
     'Hello El Kahlot Dental Clinic, I am interested in veneers / a Hollywood smile. I can send photos of my teeth.',
-  h1: 'Veneers & Hollywood Smile in Egypt',
+  h1: 'Veneers & Hollywood Smile in Egypt (Upper and Lower Teeth)',
   metaTitle: 'Veneers & Hollywood Smile in Egypt | E.max & Zirconia | El Kahlot Dental Clinic, Cairo',
   metaDescription:
     'Porcelain veneers, E.max and zirconia crowns and Hollywood smile makeovers in Cairo, Egypt, with Dr. Abdelrahman El Kahlot. Natural shade and shape designed for your face. Send photos on WhatsApp to plan your smile before you travel.',
   intro: [
     'You do not need missing teeth to benefit from treatment abroad. Many of our international patients have their own teeth and want a brighter, straighter, more even smile with veneers or crowns.',
     'A Hollywood smile is a set of veneers or crowns (usually E.max or zirconia) on the teeth that show when you smile, designed for your face, lips and skin tone. The goal is a smile that looks natural, not artificial.',
+    'For a full Hollywood smile we usually treat 10 upper and 10 lower teeth (20 veneers or crowns), so every tooth that shows when you smile or talk matches in shape and shade. Some patients choose upper teeth only; the doctor advises what suits your smile.',
     'Smile makeovers at El Kahlot Dental Clinic are planned by Dr. Abdelrahman El Kahlot, specialist in cosmetic dentistry. Many cases can be completed in a single trip of about one to two weeks; the doctor confirms the timeline after the examination.',
   ],
   whenTitle: 'Veneers may suit you if you have',
   when: [
+    'You want a complete smile makeover on both jaws (10 upper + 10 lower).',
     'Stained or discolored teeth that whitening does not fix.',
     'Chipped, worn or uneven front teeth.',
     'Small gaps between the front teeth.',
@@ -122,6 +124,10 @@ export const EN_VENEERS: ServicePageData = {
     'Check-up and care instructions before you fly home.',
   ],
   faqs: [
+    {
+      q: 'How many veneers do I need for a Hollywood smile?',
+      a: 'A full Hollywood smile is usually 10 upper and 10 lower teeth (20 in total), covering every tooth visible when you smile. Some smiles need fewer, for example the upper teeth only. The doctor decides the number after seeing your smile and X-rays.',
+    },
     {
       q: 'Veneers or crowns: what is the difference?',
       a: 'Veneers are thin shells bonded to the front of the tooth and need less tooth reduction. Crowns cover the whole tooth and are used when a tooth is weak, heavily filled or root-canal treated. The doctor recommends the option that protects your teeth best.',
@@ -533,17 +539,19 @@ export const AR_VENEERS: ServicePageData = {
   alternate: '/en/veneers-hollywood-smile/',
   serviceId: 'hollywood-smile',
   whatsappText: 'مرحباً عيادة د. عبدالرحمن الكحلوت، أريد استشارة بخصوص الفينير وتجميل الأسنان وأستطيع إرسال صور أسناني',
-  h1: 'فينير وعدسات الأسنان في جسر السويس',
+  h1: 'فينير وابتسامة هوليود للفكين (١٠ فوق و١٠ تحت) في جسر السويس',
   metaTitle: 'فينير وعدسات الأسنان (E.max وزيركون) | عيادة الكحلوت للأسنان - د. عبدالرحمن الكحلوت',
   metaDescription:
     'فينير وعدسات أسنان إيماكس وزيركون وابتسامة هوليود بشكل طبيعي متصمم لوشك، مع د. عبدالرحمن الكحلوت أخصائي تجميل الأسنان في جسر السويس. ابعت صور أسنانك على الواتساب.',
   intro: [
     'مش لازم تكون فاقد أسنان عشان تعمل ابتسامة أحلى. الفينير (عدسات الأسنان) قشور رفيعة من البورسلين بتتلصق على وش السن وتغيّر لونه وشكله وتقفل الفراغات الصغيرة.',
     'في عيادة الكحلوت للأسنان بيصمم د. عبدالرحمن الكحلوت الابتسامة على شكل وشك وشفايفك ولون بشرتك، والهدف ابتسامة طبيعية مش صناعية.',
+    'ابتسامة هوليود الكاملة غالبًا بتكون ١٠ أسنان فوق و١٠ تحت (٢٠ فينير أو تاج)، عشان كل الأسنان اللي بتبان وإنت بتضحك أو بتتكلم تبقى بنفس الشكل واللون. وفي ناس بتعمل الفك العلوي بس، والدكتور بيقولك الأنسب لابتسامتك.',
     'حالات كتير بتخلص في زيارة واحدة مدتها حوالي أسبوع لأسبوعين، والدكتور بيأكد المدة بعد الكشف.',
   ],
   whenTitle: 'الفينير ينفعك لو عندك',
   when: [
+    'عايز تجميل كامل للفكين: ١٠ أسنان فوق و١٠ تحت (ابتسامة هوليود).',
     'أسنان لونها غامق أو مصبوغة والتبييض مش بيجيب نتيجة.',
     'أسنان أمامية مكسورة أو متآكلة أو مش متساوية.',
     'فراغات صغيرة بين الأسنان الأمامية.',
@@ -557,6 +565,10 @@ export const AR_VENEERS: ServicePageData = {
     'تجربة الفينير النهائي ثم لصقه وظبط العضة.',
   ],
   faqs: [
+    {
+      q: 'ابتسامة هوليود محتاجة كام سنة؟',
+      a: 'غالبًا ١٠ فوق و١٠ تحت (٢٠ سنة) عشان تغطي كل الأسنان اللي بتبان في الضحكة. حالات تانية بتحتاج أقل، زي الفك العلوي بس. الدكتور بيحدد العدد بعد الكشف.',
+    },
     {
       q: 'فينير ولا تيجان (طرابيش)؟',
       a: 'الفينير بيغطي وش السن بس ومحتاج برد أقل، والتاج بيغطي السن كله ويناسب الأسنان الضعيفة أو المعالجة عصب. الدكتور بيختار الأنسب لكل سن.',

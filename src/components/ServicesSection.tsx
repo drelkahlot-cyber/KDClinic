@@ -132,11 +132,11 @@ export const ServicesSection: React.FC = () => {
         {(lang === 'en'
           ? [
               { href: '/en/full-mouth-dental-implants/', title: 'Full mouth dental implants', text: 'Lost most of your teeth? Fixed teeth on implants for one or both jaws, with Swiss implant systems. Fixed temporary teeth on the first trip, final zirconia bridge on the second.' },
-              { href: '/en/veneers-hollywood-smile/', title: 'Veneers & Hollywood smile', text: 'Have your own teeth? Veneers, E.max and zirconia crowns designed for your face, often completed in one trip.' },
+              { href: '/en/veneers-hollywood-smile/', title: 'Veneers & Hollywood smile', text: 'Have your own teeth? A full Hollywood smile on both jaws (10 upper + 10 lower) with E.max or zirconia veneers designed for your face, often in one trip.' },
             ]
           : [
               { href: '/services/full-mouth-implants/', title: 'زراعة الفكين كاملين', text: 'فاقد أغلب أسنانك؟ أسنان ثابتة على زرعات سويسري لفك واحد أو الفكين، مع أسنان ثابتة مؤقتة لحد الكوبري الزيركون النهائي.' },
-              { href: '/services/veneers/', title: 'فينير وابتسامة هوليود', text: 'أسنانك موجودة وعايز شكلها أحلى؟ فينير إيماكس وزيركون متصمم على وشك بشكل طبيعي.' },
+              { href: '/services/veneers/', title: 'فينير وابتسامة هوليود', text: 'أسنانك موجودة وعايز شكلها أحلى؟ ابتسامة هوليود كاملة للفكين (١٠ فوق و١٠ تحت) بفينير إيماكس أو زيركون متصمم على وشك بشكل طبيعي.' },
             ]
         ).map((o) => (
           <a
