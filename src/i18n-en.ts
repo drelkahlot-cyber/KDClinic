@@ -1,6 +1,7 @@
 // English text for the /en/ page, keyed by the Arabic source string.
 // Generated from the Arabic strings in src/; edit freely, keep keys exact.
 export const EN: Record<string, string> = {
+  "زراعة وتجميل الأسنان في جسر السويس": "Dental Implants & Cosmetic Dentistry in Cairo, Egypt",
   "KDC - عيادة الكحلوت للأسنان": "KDC - El Kahlot Dental Clinic",
   "أخصائي جراحة وزراعة وتجميل الأسنان": "Specialist in Oral Surgery, Dental Implants & Cosmetic Dentistry",
   "أرقام التواصل المباشر:": "Direct contact numbers:",

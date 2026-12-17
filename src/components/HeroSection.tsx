@@ -66,11 +66,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <h1 className="compact-text-scale text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-tight leading-[1.25]">
               {t(CLINIC_INFO.nameAr)}
+              <span className="block text-base sm:text-xl font-extrabold text-[var(--brand)] mt-2 tracking-normal">
+                {t("زراعة وتجميل الأسنان في جسر السويس")}
+              </span>
             </h1>
-
-            <p className="text-base sm:text-xl font-extrabold text-[var(--brand)] mt-2">
-              {t(CLINIC_INFO.tagline)}
-            </p>
 
             <div className="mt-4 pt-4 border-t border-[var(--line)] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-[var(--muted)] font-semibold">
               <span className="inline-flex items-center gap-1.5 text-[var(--ink)] font-bold">
