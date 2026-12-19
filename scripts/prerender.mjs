@@ -92,7 +92,16 @@ const EN_CLINIC = {
   },
 };
 
+// Preload the main text font of the page language (file names are hashed by Vite).
+const assetNames = fs.readdirSync(path.join(distDir, 'assets'));
+function fontPreload(lang) {
+  const name = assetNames.find((f) => f.startsWith(`cairo-${lang === 'en' ? 'latin' : 'arabic'}-wght-normal`) && f.endsWith('.woff2'));
+  if (!name) throw new Error(`prerender: Cairo font file for "${lang}" not found in dist/assets`);
+  return `<link rel="preload" href="/assets/${name}" as="font" type="font/woff2" crossorigin />`;
+}
+
 function finishLd(html, lang) {
+  html = html.replace('<meta name="viewport"', `${fontPreload(lang)}\n  <meta name="viewport"`);
   return html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, body) => {
     const ld = JSON.parse(body);
     if (lang === 'en' && ld['@type'] === 'Dentist') {
@@ -158,7 +167,7 @@ function buildServicePage(p) {
     : '';
   // hreflang pair when the page exists in both languages (src/data/intlPages.ts).
   const alt = p.alternate
-    ? `\n  <link rel="alternate" hreflang="${lang}" href="${url}" />\n  <link rel="alternate" hreflang="${lang === 'en' ? 'ar' : 'en'}" href="${SITE}${p.alternate}" />`
+    ? `\n  <link rel="alternate" hreflang="${lang}" href="${url}" />\n  <link rel="alternate" hreflang="${lang === 'en' ? 'ar' : 'en'}" href="${SITE}${p.alternate}" />\n  <link rel="alternate" hreflang="x-default" href="${lang === 'en' ? url : SITE + p.alternate}" />`
     : '';
   html = html.replace(
     '</head>',
@@ -176,9 +185,9 @@ function buildServicePage(p) {
 // English and make the document left-to-right.
 function toEnglishHead(html) {
   const title =
-    'El Kahlot Dental Clinic, Gesr El Suez, Cairo | Dr. Abdelrahman El Kahlot - Dental Implants & Cosmetic Dentistry';
+    'Dentist in Cairo, Egypt | El Kahlot Clinic - Dental Implants';
   const desc =
-    'El Kahlot Dental Clinic (KDC) in Gesr El Suez, Cairo, next to Haykestep Metro. Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry (Hollywood smile, zirconia, veneers), root canal treatment, orthodontics and children\'s dentistry. All major medical insurance accepted.';
+    'Dental clinic in Gesr El Suez, Cairo, next to Haykestep Metro: dental implants, veneers, root canal and orthodontics with Dr. Abdelrahman El Kahlot. Open until 10 pm.';
   const replaceAttr = (re, value) => {
     if (!re.test(html)) throw new Error(`prerender(en): head tag not found: ${re}`);
     html = html.replace(re, (m, before) => `${before}${value}"`);
@@ -233,7 +242,7 @@ console.log(`prerender: wrote ${LANDING_PAGES.length} landing pages under dist/s
 // sitemap.xml, built from the same page list so a new page is never missing.
 // <lastmod> is the date the page content last changed: bump SITE_UPDATED when
 // you change content that shows on every page, or set `updated` on one page.
-const SITE_UPDATED = '2026-12-12';
+const SITE_UPDATED = '2026-12-19';
 const homeAlternates = [
   `    <xhtml:link rel="alternate" hreflang="ar" href="${SITE}/" />`,
   `    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/" />`,

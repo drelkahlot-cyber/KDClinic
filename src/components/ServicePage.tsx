@@ -160,6 +160,8 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
           <img
             src={page.relatedCase.image}
             alt={page.relatedCase.caption}
+            width={1024}
+            height={683}
             loading="lazy"
             decoding="async"
             className="w-full rounded-2xl border border-[#D4AF37]/50"

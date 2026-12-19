@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Self-hosted fonts (no request to Google Fonts, which delayed the first paint). */
+@import "@fontsource-variable/cairo";
+@import "@fontsource-variable/plus-jakarta-sans";
 
 :root {
   --bg: #f3f8f7;
@@ -69,7 +72,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(80px + env(safe-area-inset-top, 0px));
-  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  font-family: "Cairo Variable", Tahoma, Arial, sans-serif;
   background-color: var(--bg);
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
@@ -78,7 +81,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--ink);
-  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  font-family: "Cairo Variable", Tahoma, Arial, sans-serif;
   line-height: 1.7;
   min-height: 100vh;
   min-height: 100dvh;
@@ -91,7 +94,7 @@ body {
 }
 
 .font-num {
-  font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+  font-family: "Plus Jakarta Sans Variable", "Cairo Variable", sans-serif;
   font-variant-numeric: tabular-nums;
 }
 

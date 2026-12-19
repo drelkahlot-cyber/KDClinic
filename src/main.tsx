@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { langFromPath } from "./i18n";
@@ -28,13 +28,18 @@ document.addEventListener("click", (e) => {
   window.gtag("event", name, { link_url: href.slice(0, 100), page_path: window.location.pathname, transport_type: "beacon" });
 }, { capture: true });
 
-createRoot(document.getElementById("root")!).render(
+// The HTML is prerendered (scripts/prerender.mjs). Hydrating keeps it on screen;
+// createRoot would throw it away and draw it again, which made the page look slow.
+const rootEl = document.getElementById("root")!;
+const app = (
   <StrictMode>
     <App lang={langFromPath(path)} servicePage={servicePageFromPath(path)} />
     {/* Vercel Web Analytics: visitor and page-view counts (browser only). */}
     <Analytics />
   </StrictMode>
 );
+if (rootEl.firstElementChild) hydrateRoot(rootEl, app);
+else createRoot(rootEl).render(app);
 
 // Website chat bot, in its own root so the page markup stays as prerendered.
 const chatRoot = document.createElement("div");

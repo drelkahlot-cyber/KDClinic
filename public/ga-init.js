@@ -6,6 +6,26 @@ function gtag() { dataLayer.push(arguments); }
 gtag('js', new Date());
 gtag('config', 'G-LFM5J0HK1Z');
 
+// Download gtag.js only after the page is shown (or on the first touch, click,
+// key or scroll), so analytics never slows the first view on phones. Events
+// sent before it arrives wait in dataLayer and are not lost.
+(function () {
+  var started = false;
+  function load() {
+    if (started) return;
+    started = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LFM5J0HK1Z';
+    document.head.appendChild(s);
+  }
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (name) {
+    window.addEventListener(name, load, { once: true, passive: true });
+  });
+  if (document.readyState === 'complete') setTimeout(load, 2000);
+  else window.addEventListener('load', function () { setTimeout(load, 2000); });
+})();
+
 // Booking clicks: every WhatsApp, phone and Vezeeta link on every page sends a
 // "booking_click" event (method = whatsapp | phone | vezeeta). Mark it as a key
 // event in GA4 (Admin > Events) to count bookings per page, country and source.

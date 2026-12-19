@@ -101,6 +101,8 @@ export const ClinicalCasesSection: React.FC<ClinicalCasesSectionProps> = ({ onOp
                     <img
                       src={item.image}
                       alt={`${t(item.title)} - ${t('قبل وبعد العلاج في عيادة الكحلوت للأسنان')}`}
+                      width={1024}
+                      height={683}
                       loading="lazy"
                       decoding="async"
                       className={`w-full h-full object-cover transition-all duration-500 ${

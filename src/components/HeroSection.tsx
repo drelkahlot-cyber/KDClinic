@@ -65,7 +65,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <h1 className="compact-text-scale text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--ink)] tracking-tight leading-[1.25]">
-              {t(CLINIC_INFO.nameAr)}
+              {t(CLINIC_INFO.nameAr)}{' '}
               <span className="block text-base sm:text-xl font-extrabold text-[var(--brand)] mt-2 tracking-normal">
                 {t("زراعة وتجميل الأسنان في جسر السويس")}
               </span>
@@ -327,6 +327,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <img
                     src={CLINIC_ROOMS[roomIdx].image}
                     alt={t(CLINIC_ROOMS[roomIdx].title)}
+                    width={768}
+                    height={1024}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black/25 group-hover:bg-transparent transition" />

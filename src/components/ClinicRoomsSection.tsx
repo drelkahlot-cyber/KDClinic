@@ -57,6 +57,8 @@ export const ClinicRoomsSection: React.FC<ClinicRoomsSectionProps> = ({ onOpenLi
               <img
                 src={room.image}
                 alt={t(room.title)}
+                width={768}
+                height={1024}
                 loading="lazy"
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

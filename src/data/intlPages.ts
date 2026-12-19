@@ -37,9 +37,9 @@ export const EN_FULL_MOUTH: ServicePageData = {
   whatsappText:
     'Hello El Kahlot Dental Clinic, I am interested in full mouth dental implants (full arch). I can send my X-rays.',
   h1: 'Full Mouth Dental Implants in Egypt (Full Arch)',
-  metaTitle: 'Full Mouth Dental Implants in Egypt | Full Arch on 4 or 6 Implants | El Kahlot Dental Clinic, Cairo',
+  metaTitle: 'Full Mouth Dental Implants in Egypt | El Kahlot Clinic, Cairo',
   metaDescription:
-    'Full mouth dental implants (All-on-4, All-on-6, full arch) in Cairo, Egypt, with Dr. Abdelrahman El Kahlot, specialist in oral surgery and implants. Fixed temporary teeth, then a final zirconia bridge. Send your X-rays on WhatsApp for a treatment plan.',
+    'Full mouth dental implants in Cairo, Egypt: full arch on 4 or 6 implants, fixed temporary teeth, then a zirconia bridge. Send your X-rays on WhatsApp for a plan.',
   intro: [
     'Full mouth dental implants replace all the teeth of one or both jaws with a fixed bridge held by a small number of implants (All-on-4, All-on-6 or a full arch plan). It is the fixed alternative to removable dentures for people who have lost most of their teeth or whose remaining teeth cannot be saved.',
     'At El Kahlot Dental Clinic in Cairo, full mouth cases are planned and placed by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We use well-known, trusted implant systems.',
@@ -97,9 +97,9 @@ export const EN_VENEERS: ServicePageData = {
   whatsappText:
     'Hello El Kahlot Dental Clinic, I am interested in veneers / a Hollywood smile. I can send photos of my teeth.',
   h1: 'Veneers & Hollywood Smile in Egypt (Upper and Lower Teeth)',
-  metaTitle: 'Veneers & Hollywood Smile in Egypt | E.max & Zirconia | El Kahlot Dental Clinic, Cairo',
+  metaTitle: 'Veneers & Hollywood Smile in Egypt | El Kahlot Clinic, Cairo',
   metaDescription:
-    'Porcelain veneers, E.max and zirconia crowns and Hollywood smile makeovers in Cairo, Egypt, with Dr. Abdelrahman El Kahlot. Natural shade and shape designed for your face. Send photos on WhatsApp to plan your smile before you travel.',
+    'Veneers, E.max and zirconia crowns and Hollywood smile makeovers in Cairo, Egypt. Natural shade and shape for your face. Send photos on WhatsApp before you travel.',
   intro: [
     'You do not need missing teeth to benefit from treatment abroad. Many of our international patients have their own teeth and want a brighter, straighter, more even smile with veneers or crowns.',
     'A Hollywood smile is a set of veneers or crowns (usually E.max or zirconia) on the teeth that show when you smile, designed for your face, lips and skin tone. The goal is a smile that looks natural, not artificial.',
@@ -203,8 +203,8 @@ const westPage = (c: Country): ServicePageData => ({
   serviceId: 'implants',
   whatsappText: `Hello El Kahlot Dental Clinic, I live in ${c.name.replace(/^the /, 'the ')} and would like to plan dental treatment in Cairo. I can send my X-rays.`,
   h1: `Dental Implants & Veneers in Egypt for Patients from ${c.name.replace(/^the /, 'the ')}`,
-  metaTitle: `Dental Implants in Egypt from ${c.name.replace(/^the /, 'the ')} | Full Mouth & Veneers | El Kahlot Dental Clinic`,
-  metaDescription: `Planning dental implants, full mouth implants (All-on-4 or All-on-6) or veneers in Egypt from ${c.name}? Get a treatment plan from Dr. Abdelrahman El Kahlot in Cairo before you travel: send your X-rays on WhatsApp.`,
+  metaTitle: `Dental Implants in Egypt from ${c.name.replace(/^the /, 'the ')} | El Kahlot Dental Clinic`,
+  metaDescription: `Dental implants, full mouth implants or veneers in Egypt from ${c.name}: send your X-rays on WhatsApp and get a treatment plan from our Cairo clinic before you travel.`,
   intro: [
     `${c.whyHome} That is why more ${c.people} look at dental treatment in Egypt.`,
     'El Kahlot Dental Clinic in Cairo is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We speak English and plan your treatment with you on WhatsApp before you book your trip.',
@@ -261,7 +261,7 @@ export const EN_GUIDES: ServicePageData[] = [
     h1: 'Dental Implants Abroad: Egypt vs Turkey vs Hungary',
     metaTitle: 'Dental Implants Abroad: Egypt vs Turkey vs Hungary | What to Compare',
     metaDescription:
-      'Comparing dental implants and full mouth implants in Egypt, Turkey and Hungary? What really matters: the dentist, the implant brand, the treatment plan, the number of trips and aftercare. A practical guide from El Kahlot Dental Clinic, Cairo.',
+      'Comparing dental implants and full mouth implants in Egypt, Turkey and Hungary? What really matters: the dentist, the plan, the number of trips and aftercare.',
     intro: [
       'Turkey and Hungary are the best-known destinations for dental treatment abroad, and Egypt is a growing choice. Prices change all the time, so instead of comparing numbers, compare the things that decide whether your treatment succeeds.',
       'Whatever country you choose, the dentist, the materials and the plan matter more than the destination.',
@@ -297,9 +297,9 @@ export const EN_GUIDES: ServicePageData[] = [
     slug: 'full-mouth-implants-two-trips-explained',
     serviceId: 'jaw-rehab',
     h1: 'Full Mouth Implants Abroad: What Happens on Each Trip',
-    metaTitle: 'Full Mouth Implants Abroad Explained: Trip 1, Healing and Trip 2 | El Kahlot Dental Clinic',
+    metaTitle: 'Full Mouth Implants Abroad Explained: Trip 1, Healing and Trip 2',
     metaDescription:
-      'A step-by-step guide to full mouth implants (full arch on 4 or 6 implants) abroad: what happens on the first trip, the healing period at home and the final zirconia bridge on the second trip.',
+      'Step-by-step guide to full mouth implants abroad: what happens on the first trip, the healing period at home and the final zirconia bridge on the second trip.',
     intro: [
       'Full mouth implant treatment abroad is usually done in two trips, a few months apart. Knowing what happens at each stage helps you plan time off work and travel.',
     ],
@@ -361,7 +361,7 @@ export const EN_GUIDES: ServicePageData[] = [
     slug: 'veneers-abroad-guide',
     serviceId: 'hollywood-smile',
     h1: 'Veneers Abroad: A Guide for Patients With Their Own Teeth',
-    metaTitle: 'Veneers Abroad Guide: How to Get a Natural Hollywood Smile | El Kahlot Dental Clinic',
+    metaTitle: 'Veneers Abroad Guide: How to Get a Natural Hollywood Smile',
     metaDescription:
       'Thinking about veneers or a Hollywood smile abroad? How to avoid an artificial look, how much tooth is prepared, how long to stay and what to ask your dentist.',
     intro: [
@@ -393,7 +393,7 @@ export const EN_GUIDES: ServicePageData[] = [
     slug: 'planning-dental-treatment-in-egypt',
     serviceId: 'consultation',
     h1: 'Planning Dental Treatment in Egypt: A Checklist',
-    metaTitle: 'Planning Dental Treatment in Egypt: Checklist for International Patients',
+    metaTitle: 'Dental Treatment in Egypt: Checklist for International Patients',
     metaDescription:
       'A simple checklist for international patients planning dental implants or veneers in Egypt: X-rays to send, medical history, how long to stay, and aftercare at home.',
     intro: [
@@ -430,9 +430,9 @@ export const EN_INTERNATIONAL: ServicePageData = {
   whatsappText:
     'Hello El Kahlot Dental Clinic, I live outside Egypt and would like to plan dental treatment in Cairo. I can send my X-rays.',
   h1: 'Dental Treatment in Egypt for International Patients',
-  metaTitle: 'Dental Treatment in Egypt for International Patients | Full Mouth Implants & Veneers | El Kahlot Dental Clinic',
+  metaTitle: 'Dental Tourism in Egypt: Implants & Veneers | El Kahlot, Cairo',
   metaDescription:
-    'Dental implants, full mouth implants and veneers in Cairo, Egypt, for patients from the UK, USA, Canada, Ireland, Germany, Europe and the Gulf. Specialist Dr. Abdelrahman El Kahlot. Send your X-rays on WhatsApp for a treatment plan before you travel.',
+    'Dental implants, full mouth implants and veneers in Cairo for patients from the UK, USA, Canada, Europe and the Gulf. Send your X-rays on WhatsApp for a plan.',
   intro: [
     'El Kahlot Dental Clinic (KDC) in Cairo treats patients who live outside Egypt: international patients from Europe and North America, patients from the Gulf, and Egyptians abroad coming home.',
     'Treatment is led by Dr. Abdelrahman El Kahlot, specialist in oral surgery, dental implants and cosmetic dentistry and a member of the Egyptian Society of Dental Implants. We plan every case with you on WhatsApp before you travel.',
@@ -491,7 +491,7 @@ export const AR_FULL_MOUTH: ServicePageData = {
   serviceId: 'jaw-rehab',
   whatsappText: 'مرحباً عيادة د. عبدالرحمن الكحلوت، أريد استشارة بخصوص زراعة الفك كامل (الفكين) وأستطيع إرسال الأشعة',
   h1: 'زراعة الفكين كاملين في جسر السويس',
-  metaTitle: 'زراعة الفك كامل والفكين في مصر | عيادة الكحلوت للأسنان - د. عبدالرحمن الكحلوت',
+  metaTitle: 'زراعة الفك كامل والفكين في مصر | عيادة الكحلوت للأسنان',
   metaDescription:
     'زراعة الفك كامل أو الفكين (All-on-4 و All-on-6)، أسنان ثابتة مؤقتة ثم كوبري زيركون نهائي على بار تيتانيوم، مع د. عبدالرحمن الكحلوت أخصائي جراحة وزراعة الأسنان في القاهرة. ابعت الأشعة على الواتساب.',
   intro: [
@@ -540,7 +540,7 @@ export const AR_VENEERS: ServicePageData = {
   serviceId: 'hollywood-smile',
   whatsappText: 'مرحباً عيادة د. عبدالرحمن الكحلوت، أريد استشارة بخصوص الفينير وتجميل الأسنان وأستطيع إرسال صور أسناني',
   h1: 'فينير وابتسامة هوليود للفكين (١٠ فوق و١٠ تحت) في جسر السويس',
-  metaTitle: 'فينير وعدسات الأسنان (E.max وزيركون) | عيادة الكحلوت للأسنان - د. عبدالرحمن الكحلوت',
+  metaTitle: 'فينير وعدسات الأسنان (E.max وزيركون) | عيادة الكحلوت للأسنان',
   metaDescription:
     'فينير وعدسات أسنان إيماكس وزيركون وابتسامة هوليود بشكل طبيعي متصمم لوشك، مع د. عبدالرحمن الكحلوت أخصائي تجميل الأسنان في جسر السويس. ابعت صور أسنانك على الواتساب.',
   intro: [
@@ -605,7 +605,7 @@ const gulfPage = (c: GulfCountry): ServicePageData => ({
   serviceId: 'implants',
   whatsappText: `مرحباً عيادة د. عبدالرحمن الكحلوت، أنا مقيم في ${c.name} وأريد ترتيب علاج أسناني في القاهرة وأستطيع إرسال الأشعة`,
   h1: `زراعة وتجميل الأسنان في مصر للقادمين من ${c.name}`,
-  metaTitle: `زراعة الأسنان في مصر للقادمين من ${c.name} | زراعة الفكين والفينير | عيادة الكحلوت للأسنان`,
+  metaTitle: `زراعة الأسنان في مصر للقادمين من ${c.name} | عيادة الكحلوت للأسنان`,
   metaDescription: `مقيم في ${c.name} وعايز تعمل زراعة أسنان أو زراعة الفكين كاملين أو فينير في مصر؟ ابعت الأشعة على الواتساب لد. عبدالرحمن الكحلوت في القاهرة وخد خطة العلاج قبل ما تنزل.`,
   intro: [
     `عيادة الكحلوت للأسنان في القاهرة بتستقبل ${c.people}، مصريين وعرب، اللي عايزين يعملوا علاج أسنانهم في مصر في إجازتهم.`,
@@ -650,7 +650,7 @@ export const AR_ABROAD_PAGES: ServicePageData[] = [
     serviceId: 'consultation',
     whatsappText: 'مرحباً عيادة د. عبدالرحمن الكحلوت، أنا مقيم خارج مصر وأريد ترتيب علاج أسناني في القاهرة',
     h1: 'علاج الأسنان في مصر للمقيمين في الخليج والمصريين بالخارج',
-    metaTitle: 'زراعة وتجميل الأسنان في مصر للمقيمين في الخليج | عيادة الكحلوت للأسنان',
+    metaTitle: 'زراعة وتجميل الأسنان في مصر للمقيمين في الخليج | عيادة الكحلوت',
     metaDescription:
       'زراعة الأسنان وزراعة الفكين كاملين والفينير في القاهرة للمقيمين في السعودية والكويت والإمارات وقطر وعُمان والبحرين والمصريين بالخارج. ابعت الأشعة على الواتساب وخد خطة العلاج قبل ما تنزل.',
     intro: [
@@ -781,7 +781,7 @@ export const AR_GOVERNORATES: ServicePageData = {
   serviceId: 'consultation',
   whatsappText: 'مرحباً عيادة د. عبدالرحمن الكحلوت، أنا من خارج القاهرة وأريد ترتيب مواعيد علاج أسناني في أقل عدد زيارات',
   h1: 'دكتور أسنان لمرضى المحافظات في القاهرة',
-  metaTitle: 'زراعة وتجميل الأسنان لمرضى المحافظات | عيادة الكحلوت للأسنان - القاهرة',
+  metaTitle: 'زراعة وتجميل الأسنان لمرضى المحافظات | عيادة الكحلوت، القاهرة',
   metaDescription:
     'جاي من محافظة برة القاهرة؟ عيادة الكحلوت للأسنان في جسر السويس بترتب لك مواعيد زراعة الأسنان وزراعة الفكين والتركيبات والتجميل في أقل عدد زيارات. ابعت الأشعة على الواتساب.',
   intro: [

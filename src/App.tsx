@@ -42,6 +42,16 @@ export function App({ lang = 'ar', servicePage }: { lang?: Lang; servicePage?: s
   );
 }
 
+function preferredTheme(): 'light' | 'dark' {
+  try {
+    const saved = localStorage.getItem('kdc-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 function ClinicPage({ servicePage }: { servicePage?: string }) {
   const service = findServicePage(servicePage);
   // Section links in the header point back to the homepage from a service page.
@@ -49,20 +59,9 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
   const lang = useLang();
   const t = useT();
   const contact = useContact();
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const saved = localStorage.getItem('kdc-theme');
-        if (saved === 'light' || saved === 'dark') return saved;
-      } catch {
-        // Ignore storage errors
-      }
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        return 'dark';
-      }
-    }
-    return 'light';
-  });
+  // null until the browser's preference is read after hydration, so the first
+  // client render matches the prerendered (light) HTML.
+  const [theme, setTheme] = useState<'light' | 'dark' | null>(null);
 
   const [lightboxState, setLightboxState] = useState<{
     group: 'cases' | 'rooms';
@@ -77,6 +76,10 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
   }, [lang]);
 
   useEffect(() => {
+    if (theme === null) {
+      setTheme(preferredTheme());
+      return;
+    }
     const root = document.documentElement;
     root.setAttribute('data-theme', theme);
     if (theme === 'dark') {
@@ -92,7 +95,7 @@ function ClinicPage({ servicePage }: { servicePage?: string }) {
   }, [theme]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const caseSlides: LightboxSlide[] = useMemo(
