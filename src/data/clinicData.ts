@@ -329,7 +329,7 @@ export interface PatientReview {
 // on the date below. Update the numbers and date together.
 export const REVIEW_PLATFORMS = {
   checkedOn: 'ديسمبر 2026',
-  google: { rating: '4.7', count: 12 },
+  google: { rating: '4.7', count: 15 },
   vezeeta: { rating: '4.5', count: 12 },
   clinido: { rating: '5.0', count: 2 },
 } as const;
@@ -340,6 +340,12 @@ export const CLINIDO_URL = 'https://clinido.com/ar/drprofile/1371111/35334';
 // listing (first name + initial only). Add new ones the same way; never edit
 // or invent review text.
 export const PATIENT_REVIEWS: PatientReview[] = [
+  {
+    id: 'review-youssef-i',
+    source: 'google',
+    author: 'يوسف إ.',
+    text: 'دكتور محترم جدا وشغل تحفه❤️',
+  },
   {
     id: 'review-mohamed-m',
     source: 'google',

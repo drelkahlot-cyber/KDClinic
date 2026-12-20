@@ -207,6 +207,7 @@ export const EN: Record<string, string> = {
   "آراء مرضانا": "What Our Patients Say",
   "اقرأ كل التقييمات على جوجل": "Read all reviews on Google",
   "مراجعة على خرائط جوجل": "Google Maps review (in Arabic)",
+  "يوسف إ.": "Youssef I.",
   "محمد م.": "Mohamed M.",
   "وائل ي.": "Wael Y.",
   "ريمان ع.": "Reeman A.",
