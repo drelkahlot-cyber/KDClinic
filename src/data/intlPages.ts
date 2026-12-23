@@ -246,7 +246,7 @@ const westPage = (c: Country): ServicePageData => ({
 
 export const EN_COUNTRY_PAGES: ServicePageData[] = WEST_COUNTRIES.map(westPage);
 
-const enGuide = (p: Omit<ServicePageData, 'section' | 'lang' | 'updated'>): ServicePageData => ({
+const enGuide = (p: Omit<ServicePageData, 'section' | 'lang'>): ServicePageData => ({
   section: 'en',
   lang: 'en',
   updated: UPDATED,
@@ -391,6 +391,7 @@ export const EN_GUIDES: ServicePageData[] = [
   }),
   enGuide({
     slug: 'planning-dental-treatment-in-egypt',
+    updated: '2026-12-23',
     serviceId: 'consultation',
     h1: 'Planning Dental Treatment in Egypt: A Checklist',
     metaTitle: 'Dental Treatment in Egypt: Checklist for International Patients',
@@ -415,6 +416,18 @@ export const EN_GUIDES: ServicePageData[] = [
       'Message us on WhatsApp after you go home with any question.',
     ],
     faqs: [
+      {
+        q: 'What dental treatments can I get during a trip to Egypt?',
+        a: 'Veneers and crowns are often completed in one trip of about one to two weeks. Full mouth implants usually need two trips, about 4 to 6 months apart, because the implants need healing time. The doctor confirms what fits your trip after seeing your X-rays.',
+      },
+      {
+        q: 'How many days should I stay in Egypt for veneers?',
+        a: 'Many veneer cases need about one to two weeks. If gum treatment, root canals or implants are needed first, it can take longer.',
+      },
+      {
+        q: 'How many trips to Egypt are needed for full mouth dental implants?',
+        a: 'Usually two: implants and fixed temporary teeth on the first trip, then the final bridge on the second trip after the implants have healed.',
+      },
       EN_PLAN_FAQ,
     ],
   }),

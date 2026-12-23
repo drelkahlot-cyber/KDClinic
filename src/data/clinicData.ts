@@ -57,9 +57,9 @@ export const CLINIC_INFO = {
   addressFull: '٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، بجوار محطة مترو الهايكستب - القاهرة',
   mapsUrl:
     'https://www.google.com/maps/place/%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%A7%D9%84%D9%83%D8%AD%D9%84%D9%88%D8%AA+%D9%84%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D9%86%E2%80%AD/@30.1434572,31.4008353,19z/data=!4m6!3m5!1s0x145817f20c7771ef:0x448a435c7e12c875!8m2!3d30.1438252!4d31.4007022!16s%2Fg%2F11k9kjqbrd',
-  instagramUrl: 'https://www.instagram.com/elkahlot_dental_clinic?srtk=a2I4bmN1bGo1bWU4',
+  instagramUrl: 'https://www.instagram.com/elkahlot_dental_clinic/',
   instagramHandle: '@elkahlot_dental_clinic',
-  facebookUrl: 'https://www.facebook.com/share/1DzCcQCesE/',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100089016891690',
   // Opens Google's "write a review" box for the clinic's verified Maps listing.
   googleReviewUrl: 'https://g.page/r/CXXIEn5cQ4pEEBM/review',
   // Public Google Maps listing (reviews tab opens from here).
