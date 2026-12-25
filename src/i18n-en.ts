@@ -232,6 +232,8 @@ export const EN: Record<string, string> = {
     "We also welcome patients from every governorate in Egypt, and international patients from many countries around the world.",
   "التجاريين": "El Togareen",
   "شارع جمال عبدالناصر": "Gamal Abdel Nasser St.",
+  "الحرفيين": "El Herafeyeen",
+  "تقسيم عمر بن الخطاب": "Omar Ibn El-Khattab District",
   "مدينة قباء": "Qubaa City",
   "مدينة السلام": "El Salam City",
   "الهايكستب": "Haykestep",

@@ -4,6 +4,7 @@ import {
   EN_INTERNATIONAL, EN_FULL_MOUTH, EN_VENEERS, EN_COUNTRY_PAGES, EN_GUIDES,
   AR_FULL_MOUTH, AR_VENEERS, AR_ABROAD_PAGES, AR_INTL_GUIDES, AR_GOVERNORATES,
 } from './intlPages';
+import { NEARBY_AREA_PAGES } from './nearbyAreas';
 import { GUIDE_INDEX_SLUG } from './guideTopics';
 
 /**
@@ -692,9 +693,10 @@ export const AREA_PAGES: ServicePageData[] = [
   {
     section: 'areas',
     slug: 'el-salam-city',
+    updated: '2026-12-25',
     serviceId: 'consultation',
     h1: 'دكتور أسنان قريب من مدينة السلام',
-    metaTitle: 'دكتور أسنان قريب من مدينة السلام | عيادة الكحلوت، جسر السويس',
+    metaTitle: 'دكتور أسنان قريب من السلام | عيادة أسنان الكحلوت، جسر السويس',
     metaDescription:
       'عيادة الكحلوت للأسنان في جسر السويس بجوار مترو الهايكستب، قريبة من مدينة السلام عن طريق محطة عدلي منصور. احجز كشفك مع د. عبدالرحمن الكحلوت بالواتساب أو التليفون.',
     intro: [
@@ -721,8 +723,18 @@ export const AREA_PAGES: ServicePageData[] = [
         q: 'العيادة فين بالظبط بالنسبة لمدينة السلام؟',
         a: 'العيادة في ٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، بجوار محطة مترو الهايكستب، وهي المحطة اللي قبل عدلي منصور على الخط التالت.',
       },
+      {
+        q: 'فيه عيادة أسنان قريبة من السلام فاتحة بالليل؟',
+        a: 'عيادة الكحلوت في التجاريين، جسر السويس، مفتوحة من السبت للخميس لحد 10 بالليل. ابعت واتساب قبل ما تيجي عشان نحجزلك.',
+      },
       SERVICES_FAQ,
       BOOK_FAQ,
+    ],
+    sections: [
+      {
+        title: 'جاي من السلام لعلاج محتاج أكتر من زيارة؟',
+        text: ['قولنا إنك جاي من السلام وإحنا بنحجز، عشان نحاول نجمع أكتر من خطوة في نفس الزيارة لما حالتك تسمح.', 'في أول كشف بتعرف عدد الزيارات التقريبي، فترتّب مواعيدك من بدري.'],
+      },
     ],
   },
   {
@@ -803,9 +815,10 @@ AREA_PAGES.push(
   {
     section: 'areas',
     slug: 'qubaa-city',
+    updated: '2026-12-25',
     serviceId: 'consultation',
     h1: 'دكتور أسنان قريب من مدينة قباء',
-    metaTitle: 'دكتور أسنان قريب من مدينة قباء | عيادة الكحلوت، جسر السويس',
+    metaTitle: 'دكتور أسنان قريب من قباء | عيادة أسنان الكحلوت، جسر السويس',
     metaDescription:
       'عيادة الكحلوت للأسنان في جسر السويس بجوار مترو الهايكستب، قريبة جدًا من مدينة قباء على الخط التالت للمترو (محطة قباء). احجز كشفك مع د. عبدالرحمن الكحلوت بالواتساب أو التليفون.',
     intro: [
@@ -832,8 +845,18 @@ AREA_PAGES.push(
         q: 'العيادة فين بالظبط بالنسبة لمدينة قباء؟',
         a: 'العيادة في ٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، بجوار محطة مترو الهايكستب على الخط التالت، نفس الخط اللي فيه محطة قباء.',
       },
+      {
+        q: 'العيادة بعد قباء بكام محطة؟',
+        a: 'محطتين على الخط التالت في اتجاه عدلي منصور: عمر بن الخطاب، وبعدها الهايكستب، والعيادة جنبها.',
+      },
       SERVICES_FAQ,
       BOOK_FAQ,
+    ],
+    sections: [
+      {
+        title: 'ساكن في قباء وعندك ألم دلوقتي؟',
+        text: ['ابعت لنا على الواتساب مكان الألم، وبدأ إمتى، وهل فيه ورم. بنحاول نحدد لك أقرب ميعاد.', 'لو فيه صعوبة في البلع أو التنفس أو ورم بينتشر، روح أقرب طوارئ على طول وما تستناش ميعاد.'],
+      },
     ],
   },
   {
@@ -1604,6 +1627,7 @@ export const INSURANCE_PAGES: ServicePageData[] = INSURERS.map(({ slug, name, ki
 SERVICE_PAGES.splice(1, 0, AR_FULL_MOUTH);
 SERVICE_PAGES.splice(3, 0, AR_VENEERS);
 GUIDE_PAGES.push(...AR_INTL_GUIDES);
+AREA_PAGES.push(...NEARBY_AREA_PAGES);
 AREA_PAGES.push(AR_GOVERNORATES);
 
 /** The index of all articles, at /guide/dental-advice/. The topic lists are added by ServicePage.tsx. */
@@ -1667,6 +1691,10 @@ export const AREA_PAGE_BY_NAME: Record<string, string> = {
   'النزهة': 'el-nozha',
   'مدينة قباء': 'qubaa-city',
   'جسر السويس': 'gesr-el-suez-haykestep',
+  'التجاريين': 'el-tegareyeen',
+  'شارع جمال عبدالناصر': 'gamal-abdel-nasser-street',
+  'الحرفيين': 'el-herafeyeen',
+  'تقسيم عمر بن الخطاب': 'taqseem-omar-ibn-el-khattab',
 };
 
 export function findServicePage(slug: string | undefined): ServicePageData | undefined {
