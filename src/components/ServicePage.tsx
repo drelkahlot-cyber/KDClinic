@@ -1,7 +1,8 @@
 import React from 'react';
 import { MessageCircle, Phone, MapPin, CalendarCheck, CheckCircle2, ArrowUpLeft, HelpCircle, Home } from 'lucide-react';
 import { CLINIC_INFO, SERVICES_LIST, OPENING_HOURS, buildWhatsAppUrl } from '../data/clinicData';
-import { SERVICE_PAGES, AREA_PAGES, GUIDE_PAGES, EN_PAGES, ABROAD_PAGES, INSURANCE_PAGES, ServicePageData, servicePath } from '../data/servicePages';
+import { SERVICE_PAGES, AREA_PAGES, BASE_GUIDES, findServicePage, EN_PAGES, ABROAD_PAGES, INSURANCE_PAGES, ServicePageData, servicePath } from '../data/servicePages';
+import { GUIDE_TOPICS, GUIDE_INDEX_SLUG, FEATURED_GUIDES } from '../data/guideTopics';
 import { useT, useContact } from '../i18n';
 
 /**
@@ -22,8 +23,19 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
   // find all of them from any page they reach first.
   const others = isEn ? EN_PAGES.filter((p) => p.slug !== page.slug) : SERVICE_PAGES.filter((p) => p.slug !== page.slug);
   const otherAreas = isEn ? [] : AREA_PAGES.filter((p) => p.slug !== page.slug);
-  const otherGuides = isEn ? [] : GUIDE_PAGES.filter((p) => p.slug !== page.slug);
   const isGuide = page.section === 'guide';
+  const isIndex = page.slug === GUIDE_INDEX_SLUG;
+  // Articles link to the others on the same topic; service pages to the
+  // articles about that service; other pages to the general ones. The index
+  // (/guide/dental-advice/) links to all of them.
+  const topic = isGuide ? GUIDE_TOPICS.find((x) => x.slugs.includes(page.slug)) : undefined;
+  const baseLinks = BASE_GUIDES.map((p) => ({ slug: p.slug, title: p.h1 }));
+  const featured = FEATURED_GUIDES[page.slug] ?? FEATURED_GUIDES[''];
+  const otherGuides: { slug: string; title: string }[] = isEn || isIndex
+    ? []
+    : topic
+      ? topic.slugs.filter((s) => s !== page.slug).map((s) => ({ slug: s, title: findServicePage(s)?.h1 ?? s }))
+      : [...featured, ...baseLinks];
   const homeHref = isEn ? '/en/' : '/';
 
   return (
@@ -125,6 +137,54 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
           </ol>
         </section>
       </div>
+
+      {page.sections?.map((s) => (
+        <section key={s.title} className="mt-4 sm:mt-6 rounded-3xl p-6 bg-[var(--surface)] border border-[var(--line)] shadow-[var(--card-shadow)]">
+          <h2 className="text-lg sm:text-xl font-black text-[var(--ink)]">{s.title}</h2>
+          {s.text?.map((p) => (
+            <p key={p} className="mt-3 text-sm sm:text-base text-[var(--ink)] leading-relaxed">{p}</p>
+          ))}
+          {s.list && (
+            <ul className="mt-3 space-y-2">
+              {s.list.map((l) => (
+                <li key={l} className="flex items-start gap-2 text-sm sm:text-base text-[var(--ink)]">
+                  <CheckCircle2 className="w-4 h-4 mt-1 text-[#1E9E55] shrink-0" />
+                  <span>{l}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+
+      {topic && (
+        <p className="mt-6 text-sm sm:text-base font-bold text-[var(--ink)]">
+          الخدمة في العيادة:{' '}
+          <a href={servicePath(topic.service)} className="text-[var(--brand)] underline underline-offset-4">
+            {findServicePage(topic.service)?.h1}
+          </a>
+        </p>
+      )}
+
+      {isIndex &&
+        GUIDE_TOPICS.map((x) => (
+          <section key={x.title} className="mt-6">
+            <h2 className="text-lg sm:text-xl font-black text-[var(--ink)]">{x.title}</h2>
+            <ul className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {x.slugs.map((s) => (
+                <li key={s}>
+                  <a
+                    href={`/guide/${s}/`}
+                    className="flex h-full items-center justify-between gap-2 px-4 py-3 rounded-2xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-sm font-bold text-[var(--ink)] transition"
+                  >
+                    <span>{findServicePage(s)?.h1}</span>
+                    <ArrowUpLeft className="w-4 h-4 shrink-0" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
 
       {(page.slug === 'dental-insurance' || page.section === 'insurance') && (
         <nav aria-label="الجهات المتعاقدة" className="mt-6 rounded-3xl p-6 bg-[var(--surface)] border border-[var(--line)]">
@@ -230,19 +290,28 @@ export const ServicePage: React.FC<{ page: ServicePageData }> = ({ page }) => {
             ))}
           {otherGuides.length > 0 && (
             <h3 className="basis-full mt-2 text-sm font-extrabold text-[var(--ink)]">
-              {isGuide ? 'مقالات تانية' : 'مقالات ونصايح'}
+              {topic ? 'مقالات في نفس الموضوع' : 'مقالات ونصايح'}
             </h3>
           )}
           {otherGuides.map((o) => (
+              <a
+                key={o.slug}
+                href={`/guide/${o.slug}/`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{o.title}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+          ))}
+          {!isEn && !isIndex && (
             <a
-              key={o.slug}
-              href={servicePath(o.slug)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              href={servicePath(GUIDE_INDEX_SLUG)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
             >
-              <span>{o.h1}</span>
+              <span>كل المقالات: دليل الأسنان</span>
               <ArrowUpLeft className="w-3.5 h-3.5" />
             </a>
-          ))}
+          )}
           {!isEn && ABROAD_PAGES.length > 0 && (
             <h3 className="basis-full mt-2 text-sm font-extrabold text-[var(--ink)]">للمقيمين في الخليج وخارج مصر</h3>
           )}

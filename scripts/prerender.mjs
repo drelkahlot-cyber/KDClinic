@@ -21,9 +21,22 @@ const ssrDir = path.join(root, 'dist-ssr');
 const ssrEntry = fs.readdirSync(ssrDir).find((f) => /^entry-server\.(m?js)$/.test(f));
 if (!ssrEntry) throw new Error('prerender: SSR bundle not found in dist-ssr/');
 
-const { render, SERVICES_LIST, FAQ_LIST, LANDING_PAGES, translate } = await import(
+const { render, SERVICES_LIST, FAQ_LIST, LANDING_PAGES, GUIDE_PAGES, GUIDE_TOPICS, GUIDE_INDEX_SLUG, FEATURED_GUIDES, translate } = await import(
   pathToFileURL(path.join(ssrDir, ssrEntry)).href
 );
+
+// Every article in exactly one topic, every linked article real, every slug unique.
+{
+  const guides = GUIDE_PAGES.map((p) => p.slug).filter((s) => s !== GUIDE_INDEX_SLUG);
+  const listed = GUIDE_TOPICS.flatMap((t) => t.slugs);
+  const bad = [
+    ...guides.filter((s) => listed.filter((l) => l === s).length !== 1),
+    ...listed.filter((s) => !guides.includes(s)),
+    ...Object.values(FEATURED_GUIDES).flat().map((g) => g.slug).filter((s) => !guides.includes(s)),
+    ...LANDING_PAGES.map((p) => p.slug).filter((s, i, all) => all.indexOf(s) !== i),
+  ];
+  if (bad.length) throw new Error(`prerender: check guideTopics.ts / slugs: ${[...new Set(bad)].join(', ')}`);
+}
 
 const template = fs.readFileSync(htmlPath, 'utf8');
 for (const marker of ['<div id="root"></div>', '__SERVICES_JSON__', '</head>']) {
@@ -158,11 +171,16 @@ function buildServicePage(p) {
       lang === 'en'
         ? { '@type': 'ListItem', position: 1, name: 'El Kahlot Dental Clinic', item: `${SITE}/en/` }
         : { '@type': 'ListItem', position: 1, name: 'عيادة الكحلوت للأسنان', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: p.h1, item: url },
+      ...(p.section === 'guide' && p.slug !== GUIDE_INDEX_SLUG
+        ? [
+            { '@type': 'ListItem', position: 2, name: 'دليل الأسنان', item: `${SITE}/guide/${GUIDE_INDEX_SLUG}/` },
+            { '@type': 'ListItem', position: 3, name: p.h1, item: url },
+          ]
+        : [{ '@type': 'ListItem', position: 2, name: p.h1, item: url }]),
     ],
   };
   // Articles (/guide/) also get Article structured data.
-  const articleLd = p.section === 'guide'
+  const articleLd = p.section === 'guide' && p.slug !== GUIDE_INDEX_SLUG
     ? `\n  <script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.metaDescription, inLanguage: 'ar', mainEntityOfPage: url, image: `${SITE}/og-image.jpg`, datePublished: p.updated ?? '2026-11-29', dateModified: p.updated ?? '2026-11-29', author: { '@type': 'Organization', name: 'عيادة الكحلوت للأسنان', url: `${SITE}/` }, publisher: { '@id': `${SITE}/#clinic` } })}</script>`
     : '';
   // hreflang pair when the page exists in both languages (src/data/intlPages.ts).

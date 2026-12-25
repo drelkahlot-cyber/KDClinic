@@ -4,6 +4,7 @@ import {
   EN_INTERNATIONAL, EN_FULL_MOUTH, EN_VENEERS, EN_COUNTRY_PAGES, EN_GUIDES,
   AR_FULL_MOUTH, AR_VENEERS, AR_ABROAD_PAGES, AR_INTL_GUIDES, AR_GOVERNORATES,
 } from './intlPages';
+import { GUIDE_INDEX_SLUG } from './guideTopics';
 
 /**
  * One landing page per service at /services/<slug>/ (Arabic), so the clinic
@@ -47,6 +48,8 @@ export interface ServicePageData {
   /** Heading above `steps`; defaults to "خطوات العلاج في العيادة" */
   stepsTitle?: string;
   steps: string[];
+  /** Extra text blocks after the two cards (longer articles). */
+  sections?: { title: string; text?: string[]; list?: string[] }[];
   faqs: ServicePageFaq[];
   relatedCase?: ServicePageCase;
 }
@@ -237,6 +240,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
         a: 'التقويم بيتعمل للأطفال والكبار، والأنسب لحالتك بيتحدد بعد الكشف.',
       },
       {
+        q: 'التقويم بياخد قد إيه؟',
+        a: 'حالات كتير بتاخد من سنة لسنتين، والمدة بتختلف حسب الحالة والالتزام بالمتابعة.',
+      },
+      {
+        q: 'سعر التقويم بيتحدد إزاي؟',
+        a: 'بنوع التقويم وصعوبة الحالة ومدتها. بتعرف التكلفة ونظامها بعد الكشف والأشعة.',
+      },
+      {
         q: 'أحجز إزاي؟',
         a: 'برسالة واتساب على 01006641810 أو بالاتصال على 01019616260 أو من فيزيتا.',
       },
@@ -266,6 +277,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
       'نصايح للعناية بالأسنان في البيت.',
     ],
     faqs: [
+      {
+        q: 'أول زيارة لطفلي تبقى إمتى؟',
+        a: 'الأفضل على عمر سنة أو أول ما السنان تبدأ تطلع، حتى لو مفيش مشكلة، عشان يتعود على المكان.',
+      },
+      {
+        q: 'الأسنان اللبنية بتتعالج ولا تتخلع؟',
+        a: 'لو ينفع تتعالج بنحافظ عليها، لأنها بتحجز مكان السن الدايم. الدكتور بيقرر بعد الكشف والأشعة.',
+      },
       {
         q: 'أحجز كشف لطفلي إزاي؟',
         a: 'برسالة واتساب على 01006641810 أو بالاتصال على 01019616260 أو من فيزيتا.',
@@ -515,6 +534,7 @@ export const AREA_PAGES: ServicePageData[] = [
   {
     section: 'areas',
     slug: 'nasr-city',
+    updated: '2026-12-25',
     serviceId: 'consultation',
     h1: 'دكتور أسنان قريب من مدينة نصر',
     metaTitle: 'دكتور أسنان قريب من مدينة نصر | عيادة الكحلوت، جسر السويس',
@@ -544,8 +564,21 @@ export const AREA_PAGES: ServicePageData[] = [
         q: 'العيادة فين بالظبط بالنسبة لمدينة نصر؟',
         a: 'العيادة في ٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، بجوار محطة مترو الهايكستب على الخط التالت.',
       },
+      {
+        q: 'بدوّر على دكتور حشو عصب قريب من مدينة نصر، بتعملوا علاج عصب؟',
+        a: 'أيوه، علاج العصب من خدمات العيادة الأساسية. بنبدأ بكشف وأشعة، والدكتور يقولك السن محتاج عصب ولا حشو عادي، وكام جلسة تقريباً.',
+      },
       SERVICES_FAQ,
       BOOK_FAQ,
+    ],
+    sections: [
+      {
+        title: 'حشو عصب لمرضى مدينة نصر',
+        text: [
+          'لو الضرس بيوجعك بالليل أو من السخن، ممكن يكون محتاج علاج عصب. العيادة مش جوه مدينة نصر، هي في جسر السويس جنب مترو الهايكستب، ومفتوحة لحد 10 بالليل من السبت للخميس، فتقدر تيجي بعد الشغل.',
+          'بعد العصب، الضرس غالباً بيحتاج تاج يحميه، وده بيتعمل في نفس العيادة.',
+        ],
+      },
     ],
   },
   {
@@ -806,9 +839,10 @@ AREA_PAGES.push(
   {
     section: 'areas',
     slug: 'gesr-el-suez-haykestep',
+    updated: '2026-12-25',
     serviceId: 'consultation',
     h1: 'دكتور أسنان في جسر السويس بجوار مترو الهايكستب',
-    metaTitle: 'دكتور أسنان جسر السويس - التجاريين بجوار مترو الهايكستب | عيادة الكحلوت',
+    metaTitle: 'دكتور أسنان جسر السويس بجوار مترو الهايكستب | عيادة الكحلوت',
     metaDescription:
       'عيادة الكحلوت للأسنان في ٦٤ شارع عبدالعزيز حجازي، التجاريين، جسر السويس، جنب محطة مترو الهايكستب على الخط التالت. إزاي توصل من المترو أو بالعربية، واحجز بالواتساب.',
     intro: [
@@ -841,8 +875,34 @@ AREA_PAGES.push(
         q: 'العيادة بتشتغل بالتأمين أو النقابات؟',
         a: 'العيادة متعاقدة مع شركات تأمين طبي ونقابات وهيئات. ابعت اسم جهتك على واتساب 01006641810 ونأكدلك قبل ما تيجي.',
       },
+      {
+        q: 'فيه دكتور أسنان فاتح بالليل في جسر السويس؟',
+        a: 'العيادة شغالة من السبت للخميس من 2 الظهر لحد 10 بالليل، والجمعة إجازة. ابعت واتساب قبل ما تيجي عشان نحجزلك ميعاد.',
+      },
+      {
+        q: 'فيه حشو عصب وخلع ضرس عقل في نفس العيادة؟',
+        a: 'أيوه، علاج العصب والخلع والجراحة والزراعة والتركيبات والتقويم وأسنان الأطفال كلهم في نفس المكان، والدكتور بيحدد المطلوب بعد الكشف.',
+      },
       SERVICES_FAQ,
       BOOK_FAQ,
+    ],
+    sections: [
+      {
+        title: 'عيادة أسنان وسط جسر السويس والتجاريين',
+        text: [
+          'العلاج اللي بيحتاج أكتر من زيارة، زي العصب والتركيبات والتقويم، بيبقى أسهل لما العيادة تكون قريبة من بيتك أو شغلك.',
+          'العيادة في شارع عبدالعزيز حجازي في التجاريين، جنب محطة الهايكستب، وبتخدم كمان أهل قباء ومدينة السلام والنزهة وعين شمس.',
+        ],
+      },
+      {
+        title: 'أول زيارة بتبقى إزاي؟',
+        list: [
+          'كشف على الأسنان واللثة، وأشعة لو محتاجين.',
+          'الدكتور يقولك إيه المستعجل وإيه اللي يستنى.',
+          'تعرف الخطة والتكلفة قبل ما نبدأ.',
+          'هات معاك أي أشعة قديمة وكارت التأمين لو عندك.',
+        ],
+      },
     ],
   },
 );
@@ -1546,7 +1606,55 @@ SERVICE_PAGES.splice(3, 0, AR_VENEERS);
 GUIDE_PAGES.push(...AR_INTL_GUIDES);
 AREA_PAGES.push(AR_GOVERNORATES);
 
+/** The index of all articles, at /guide/dental-advice/. The topic lists are added by ServicePage.tsx. */
+const GUIDE_INDEX: ServicePageData = {
+  section: 'guide',
+  slug: GUIDE_INDEX_SLUG,
+  updated: '2026-12-25',
+  serviceId: 'consultation',
+  h1: 'دليل الأسنان: إجابات على أسئلتك عن أسنانك ولثتك',
+  metaTitle: 'دليل الأسنان: كل أسئلتك عن الأسنان واللثة | عيادة الكحلوت',
+  metaDescription:
+    'مقالات بسيطة من عيادة الكحلوت للأسنان بجسر السويس: ألم الأسنان، العصب، الخلع، الزراعة، التركيبات، التجميل، التقويم، اللثة، وأسنان الأطفال.',
+  intro: [
+    'جمعنا هنا إجابات الأسئلة اللي بتتسأل كل يوم عن الأسنان، مقسومة بالموضوع. اختار موضوعك واقرا.',
+    'المعلومات هنا عامة ومش بديل عن الكشف. لو عندك ألم أو ورم، احجز كشف.',
+  ],
+  whenTitle: 'ابدأ منين؟',
+  when: [
+    'عندك ألم دلوقتي: قسم "ألم الأسنان والطوارئ".',
+    'محتار بين علاجين: أقسام العصب والزراعة والتركيبات.',
+    'عايز شكل أحلى: قسم التجميل والتقويم.',
+    'لطفلك: قسم أسنان الأطفال.',
+  ],
+  stepsTitle: 'إمتى ما تكتفيش بالقراية؟',
+  steps: [
+    'ألم بيصحّيك من النوم أو بيزيد.',
+    'ورم في اللثة أو الخد.',
+    'قرحة أو بقعة مكمّلة أكتر من أسبوعين.',
+    'صعوبة في البلع أو التنفس: روح أقرب طوارئ فوراً.',
+  ],
+  faqs: [GUIDE_BOOK_FAQ],
+};
+GUIDE_PAGES.push(GUIDE_INDEX);
+
 export const LANDING_PAGES: ServicePageData[] = [...SERVICE_PAGES, ...AREA_PAGES, ...GUIDE_PAGES, ...INSURANCE_PAGES, ...EN_PAGES, ...ABROAD_PAGES];
+
+/** Articles every page knows about, without the ones in moreGuides.ts. */
+export const BASE_GUIDES: ServicePageData[] = GUIDE_PAGES.filter((p) => p.slug !== GUIDE_INDEX_SLUG);
+
+/**
+ * Adds the articles of moreGuides.ts. Called at build time (entry-server.tsx)
+ * and in the browser only on /guide/ pages (main.tsx), before rendering.
+ */
+export function registerGuides(more: ServicePageData[]): void {
+  for (const g of more) {
+    if (findServicePage(g.slug)) continue;
+    const page = { ...g, faqs: [...g.faqs, GUIDE_BOOK_FAQ] };
+    GUIDE_PAGES.push(page);
+    LANDING_PAGES.push(page);
+  }
+}
 
 /** Area name as written in SERVED_AREAS -> slug of its landing page. */
 export const AREA_PAGE_BY_NAME: Record<string, string> = {
@@ -1558,6 +1666,7 @@ export const AREA_PAGE_BY_NAME: Record<string, string> = {
   'عين شمس': 'ain-shams',
   'النزهة': 'el-nozha',
   'مدينة قباء': 'qubaa-city',
+  'جسر السويس': 'gesr-el-suez-haykestep',
 };
 
 export function findServicePage(slug: string | undefined): ServicePageData | undefined {

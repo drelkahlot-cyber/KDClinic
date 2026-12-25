@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { langFromPath } from "./i18n";
-import { servicePageFromPath } from "./data/servicePages";
+import { servicePageFromPath, registerGuides } from "./data/servicePages";
 import { Analytics } from "@vercel/analytics/react";
 import { ChatWidget } from "./components/ChatWidget";
 
@@ -31,15 +31,24 @@ document.addEventListener("click", (e) => {
 // The HTML is prerendered (scripts/prerender.mjs). Hydrating keeps it on screen;
 // createRoot would throw it away and draw it again, which made the page look slow.
 const rootEl = document.getElementById("root")!;
-const app = (
-  <StrictMode>
-    <App lang={langFromPath(path)} servicePage={servicePageFromPath(path)} />
-    {/* Vercel Web Analytics: visitor and page-view counts (browser only). */}
-    <Analytics />
-  </StrictMode>
-);
-if (rootEl.firstElementChild) hydrateRoot(rootEl, app);
-else createRoot(rootEl).render(app);
+function start() {
+  const app = (
+    <StrictMode>
+      <App lang={langFromPath(path)} servicePage={servicePageFromPath(path)} />
+      {/* Vercel Web Analytics: visitor and page-view counts (browser only). */}
+      <Analytics />
+    </StrictMode>
+  );
+  if (rootEl.firstElementChild) hydrateRoot(rootEl, app);
+  else createRoot(rootEl).render(app);
+}
+// Only the articles need the extra article texts. If that file fails to load,
+// leave the prerendered page as it is: it is readable and its links work.
+if (path.startsWith("/guide/")) {
+  import("./data/moreGuides").then((m) => { registerGuides(m.MORE_GUIDES); start(); }, () => {});
+} else {
+  start();
+}
 
 // Website chat bot, in its own root so the page markup stays as prerendered.
 const chatRoot = document.createElement("div");

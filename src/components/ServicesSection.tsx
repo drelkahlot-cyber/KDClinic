@@ -1,6 +1,7 @@
 import React from 'react';
 import { useT, useLang } from '../i18n';
-import { SERVICE_PAGES, GUIDE_PAGES, EN_PAGES, ABROAD_PAGES, servicePath } from '../data/servicePages';
+import { SERVICE_PAGES, BASE_GUIDES, EN_PAGES, ABROAD_PAGES, servicePath } from '../data/servicePages';
+import { FEATURED_GUIDES, GUIDE_INDEX_SLUG } from '../data/guideTopics';
 import { MessageCircle, ArrowUpLeft, Stethoscope } from 'lucide-react';
 import { SERVICES_LIST, buildWhatsAppUrl, ServiceItem } from '../data/clinicData';
 
@@ -190,7 +191,17 @@ export const ServicesSection: React.FC = () => {
           </div>
           <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] mt-4 mb-2.5">مقالات ونصايح:</h3>
           <div className="flex flex-wrap gap-2">
-            {GUIDE_PAGES.map((p) => (
+            {FEATURED_GUIDES[''].map((g) => (
+              <a
+                key={g.slug}
+                href={`/guide/${g.slug}/`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--surface)] border border-[var(--line)] hover:border-[var(--brand)] text-xs sm:text-sm font-bold text-[var(--ink)] transition"
+              >
+                <span>{g.title}</span>
+                <ArrowUpLeft className="w-3.5 h-3.5" />
+              </a>
+            ))}
+            {BASE_GUIDES.map((p) => (
               <a
                 key={p.slug}
                 href={servicePath(p.slug)}
@@ -201,6 +212,9 @@ export const ServicesSection: React.FC = () => {
               </a>
             ))}
           </div>
+          <a href={servicePath(GUIDE_INDEX_SLUG)} className="mt-3 inline-block text-sm font-extrabold text-[var(--brand)] underline underline-offset-4">
+            كل المقالات: دليل الأسنان
+          </a>
           <h3 className="text-sm sm:text-base font-extrabold text-[var(--ink)] mt-4 mb-2.5">للمقيمين في الخليج وخارج مصر:</h3>
           <div className="flex flex-wrap gap-2">
             {ABROAD_PAGES.map((p) => (
